@@ -57,7 +57,11 @@ header{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 
 .card small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
 .card b{font-size:16px}
 .deals{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
-.deal{padding:12px;border-radius:14px;border:1.5px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.deal{padding:12px;border-radius:14px;border:1.5px solid var(--line);display:flex;gap:12px;align-items:center}
+.dtext{flex:1;display:flex;flex-direction:column;gap:4px}
+.pimg{flex:none;width:84px;height:84px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pimg img{width:84px;height:84px;object-fit:contain;border-radius:14px}
+.pimg img.photo{width:78px;height:78px}
 .deal .pn{font-weight:800}
 .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .price b{font:700 22px Fredoka,sans-serif}.price s{color:#6B6F76}
@@ -167,7 +171,7 @@ const T = {
     tabDeals: 'Met deals', tabAll: 'Alle winkels', nDeals: (n) => n + (n === 1 ? ' deal' : ' deals'), none: 'Geen winkels gevonden binnen deze straal. Vergroot de straal.',
     noDealsNear: 'Geen winkels met deals in de buurt. Vergroot de straal of bekijk alle winkels.', walk: (m) => '~' + m + ' min lopen', open: 'Openingstijden', addr: 'Adres', distance: 'Afstand',
     back: 'Terug', route: 'Route', maps: 'Open in Kaarten', ends: 'Geldig t/m', lastDay: 'laatste dag', left: (n) => 'nog ' + n + (n === 1 ? ' dag' : ' dagen'), noDeals: 'Voor deze winkel hebben we nog geen aanbiedingen.',
-    src: 'Prijzen: Folderz, {d}. Landelijke acties; kunnen per filiaal verschillen. Winkels: © OpenStreetMap.', near: (s, n) => 'Je bent vlakbij ' + s + ' · ' + n, view: 'Bekijk',
+    src: 'Prijzen: Folderz, {d}. Landelijke acties; kunnen per filiaal verschillen. Winkels: © OpenStreetMap. Productfoto’s: Open Food Facts (CC BY-SA); overige afbeeldingen zijn illustraties.', near: (s, n) => 'Je bent vlakbij ' + s + ' · ' + n, view: 'Bekijk',
     loc: 'Centreer op mij', scan: 'Opnieuw scannen', unknown: 'onbekend', dirs: ['N', 'NO', 'O', 'ZO', 'Z', 'ZW', 'W', 'NW'] },
   en: { gateT: 'Find deals around you', gateP: 'Share your location. We scan nearby stores and show live how far away they are and which offers they have.', go: 'Use my location', demo: 'No location? Try Zuidplein (demo)',
     denied: 'Location denied. Allow location access for your browser in Settings and try again.', unavail: 'Location unavailable. Step outside for a moment or try again.', insecure: 'Location only works over https.',
@@ -175,7 +179,7 @@ const T = {
     tabDeals: 'With deals', tabAll: 'All stores', nDeals: (n) => n + (n === 1 ? ' deal' : ' deals'), none: 'No stores found within this radius. Increase the radius.',
     noDealsNear: 'No stores with deals nearby. Increase the radius or view all stores.', walk: (m) => '~' + m + ' min walk', open: 'Opening hours', addr: 'Address', distance: 'Distance',
     back: 'Back', route: 'Route', maps: 'Open in Maps', ends: 'Valid until', lastDay: 'last day', left: (n) => n + (n === 1 ? ' day' : ' days') + ' left', noDeals: 'We have no offers for this store yet.',
-    src: 'Prices: Folderz, {d}. National offers; may differ per branch. Stores: © OpenStreetMap.', near: (s, n) => 'You are close to ' + s + ' · ' + n, view: 'View',
+    src: 'Prices: Folderz, {d}. National offers; may differ per branch. Stores: © OpenStreetMap. Product photos: Open Food Facts (CC BY-SA); other images are illustrations.', near: (s, n) => 'You are close to ' + s + ' · ' + n, view: 'View',
     loc: 'Center on me', scan: 'Scan again', unknown: 'unknown', dirs: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] },
   tr: { gateT: 'Çevrendeki indirimleri keşfet', gateP: 'Konumunu paylaş. Yakındaki mağazaları tarayıp ne kadar uzakta olduklarını ve hangi indirimleri olduğunu canlı gösterelim.', go: 'Konumumu kullan', demo: 'Konum yok mu? Zuidplein demosunu dene',
     denied: 'Konum izni reddedildi. Ayarlar’dan tarayıcına konum izni ver ve tekrar dene.', unavail: 'Konum alınamadı. Biraz açık alana çık ya da tekrar dene.', insecure: 'Konum yalnızca https üzerinden çalışır.',
@@ -183,7 +187,7 @@ const T = {
     tabDeals: 'İndirimli', tabAll: 'Tüm mağazalar', nDeals: (n) => n + ' indirim', none: 'Bu mesafede mağaza bulunamadı. Mesafeyi artır.',
     noDealsNear: 'Yakında indirimli mağaza yok. Mesafeyi artır ya da tüm mağazalara bak.', walk: (m) => '~' + m + ' dk yürüme', open: 'Açılış saatleri', addr: 'Adres', distance: 'Mesafe',
     back: 'Geri', route: 'Rota', maps: 'Haritalarda aç', ends: 'Son gün', lastDay: 'bugün bitiyor', left: (n) => n + ' gün kaldı', noDeals: 'Bu mağaza için henüz indirim verimiz yok.',
-    src: 'Fiyatlar: Folderz, {d}. Ülke geneli kampanyalar; şubeye göre değişebilir. Mağazalar: © OpenStreetMap.', near: (s, n) => s + ' çok yakında · ' + n, view: 'Gör',
+    src: 'Fiyatlar: Folderz, {d}. Ülke geneli kampanyalar; şubeye göre değişebilir. Mağazalar: © OpenStreetMap. Ürün fotoğrafları: Open Food Facts (CC BY-SA); diğer görseller çizimdir.', near: (s, n) => s + ' çok yakında · ' + n, view: 'Gör',
     loc: 'Beni ortala', scan: 'Yeniden tara', unknown: 'bilinmiyor', dirs: ['K', 'KD', 'D', 'GD', 'G', 'GB', 'B', 'KB'] }
 };
 const MN = { nl: ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'], en: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], tr: ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'] };
@@ -248,7 +252,11 @@ function onMove() {
   if (S.follow) map.panTo(S.pos, { animate: true });
   if (S.scanAt && hav(S.scanAt, S.pos) > S.radius * 0.4 && !S.scanning) scan();
   S.shops.forEach((s) => { s.d = hav(S.pos, [s.lat, s.lon]); s.b = bearing(S.pos, [s.lat, s.lon]); });
-  checkNear(); setStatus(); renderList(); if (S.open) renderDetail();
+  checkNear(); setStatus(); renderList(); if (S.open) updDetail();
+}
+function updDetail() {
+  const s = S.shops.find((x) => x.id === S.open); if (!s || !$('ddist')) return;
+  $('ddist').textContent = fmtDist(s.d); $('darr').innerHTML = arrowSvg(s.b); $('dwalk').textContent = t().walk(Math.max(1, Math.round(s.d / 80)));
 }
 function setStatus() {
   $('gpsdot').className = 'dot' + (S.pos && !S.demo ? ' on' : '');
@@ -365,6 +373,45 @@ function renderList() {
   $('list').querySelectorAll('.item').forEach((b) => b.onclick = () => openDetail(b.dataset.id));
 }
 
+/* ---------- product images ---------- */
+const ICONS = [[/keukenpapier|toiletpapier/i, 'roll'], [/koffie|douwe egberts|nescaf|capsule|koffiepads/i, 'coffee'], [/magnum|\bijs|ijsje/i, 'icecream'], [/soep/i, 'soup'],
+  [/salade|rauwkost/i, 'tub'], [/chips|lay's|pringles/i, 'chips'], [/pasta|spaghetti|cecco|penne/i, 'pasta'], [/brood|croissant/i, 'bread'],
+  [/mandarijn|sinaas|citroen|kiwi|peren|appel|druiven|bessen/i, 'citrus'], [/worteltje|bloemkool|groente|boerenkool|aardappel/i, 'leaf'],
+  [/gehakt|\bkip|schnitzel|vlees|burger/i, 'meat'], [/rookworst|knaks|worst/i, 'sausage'], [/chocomel|melk|slagroom|langlekker|yoghurt|vla\b/i, 'carton'],
+  [/becel|boter|lurpak/i, 'butter'], [/milka|chocola|c[oô]te d'or|praline|bouch/i, 'choco'], [/mentos|kauwgom|\bgum\b|snoep/i, 'gum'],
+  [/cassis|siroop|\bsap\b|cola|pepsi|fanta|ice tea|monster|bier/i, 'can'], [/theelicht|kaars/i, 'candle'], [/tandpasta|elmex|meridol|sensodyne|mondverzorging/i, 'tube'],
+  [/trimmer|scheer|gillette/i, 'razor'], [/tena|luier|pampers|maandverband/i, 'pack'], [/naaimachine/i, 'sewing'], [/winterjas|\bjas\b|mantel/i, 'coat'],
+  [/trui|nachtmode|sokken|shirt|takkie|pyjama/i, 'shirt'], [/laars|schoen|slipper/i, 'boot'], [/dekbed|matras|kussen/i, 'bed'], [/compressor|\bboor|accu/i, 'tool'],
+  [/tapijtreiniger|stofzuiger/i, 'vacuum'], [/kerstverlichting|lichtsnoer|lampjes/i, 'lights'], [/krans/i, 'wreath'], [/camera/i, 'camera'], [/stekkerdoos|kabel/i, 'plug'],
+  [/make-up|makeup|mascara/i, 'makeup'], [/gourmet/i, 'gourmet'], [/vitamine|lucovitaal/i, 'jar'], [/batterij|duracell/i, 'battery'],
+  [/wasmiddel|dreft|ariel|reiniger/i, 'bottle'], [/braadpan|koekenpan|\bpan\b/i, 'pot'], [/blender|keukenapparatuur|airfryer|multicooker/i, 'kitchen']];
+const NONFOOD = new Set(['sewing', 'coat', 'shirt', 'boot', 'bed', 'tool', 'vacuum', 'lights', 'wreath', 'camera', 'plug', 'kitchen', 'pot', 'candle', 'battery', 'razor', 'pack', 'roll', 'bottle']);
+const iconFor = (name) => { for (const r of ICONS) if (r[0].test(name)) return r[1]; return 'bag'; };
+const norm = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9&']+/g, ' ').trim();
+const STOPW = /^(alle|ah|jumbo|kruidvat|hema|lidl|dirk|action|deluxe|vemondo|de|het|en|of|met|voor|net|kilo|gram|stuks|heel|grootverpakking)$/i;
+async function offFind(name) {
+  const w = name.replace(/[()]/g, ' ').split(/\s+/).filter((x) => x && !STOPW.test(x) && !/^\d/.test(x));
+  const tries = [...new Set([w.join(' '), w.slice(0, 3).join(' '), w.slice(0, 2).join(' '), w[0]])].filter(Boolean);
+  for (const q of tries) {
+    const key = norm(q.split(' ')[0]); if (key.length < 3) continue;
+    try {
+      const r = await fetch('https://search.openfoodfacts.org/search?page_size=6&fields=product_name,image_front_small_url&q=' + encodeURIComponent(q));
+      if (!r.ok) continue; const j = await r.json();
+      const hit = (j.hits || []).find((h) => h.image_front_small_url && (' ' + norm(h.product_name) + ' ').includes(' ' + key + ' '));
+      if (hit && /^https:\/\/images\.openfoodfacts\.org\//.test(hit.image_front_small_url)) return hit.image_front_small_url;
+    } catch (e) { /* next */ }
+  }
+  return '';
+}
+async function loadPhotos(root) {
+  const imgs = [...root.querySelectorAll('img[data-q]')];
+  let i = 0;
+  const work = async () => { while (i < imgs.length) { const im = imgs[i++]; const q = im.dataset.q; const ck = 'off1:' + q; let u = null;
+    try { u = localStorage.getItem(ck); } catch (e) {}
+    if (u === null) { u = await offFind(q); try { localStorage.setItem(ck, u); } catch (e) {} }
+    if (u && im.isConnected) { const pre = new Image(); pre.onload = () => { im.src = u; im.classList.add('photo'); im.alt = q; }; pre.src = u; } } };
+  await Promise.all([work(), work(), work()]);
+}
 /* ---------- detail ---------- */
 function openDetail(id) { S.open = id; renderDetail(); $('detail').classList.add('open'); history.pushState({ d: 1 }, ''); }
 function closeDetail() { S.open = null; $('detail').classList.remove('open'); if (routeLine) { routeLine.remove(); routeLine = null; } }
@@ -375,17 +422,20 @@ function renderDetail() {
   let deals = '';
   if (c) deals = live(s.chain).slice().sort((a, b) => pct(b) - pct(a)).map((d) => {
     const end = d[4] || c.end, left = daysLeft(end);
-    return '<div class="deal"><div class="pn">' + esc(d[0]) + '</div><div class="price"><b>' + eur(d[1]) + '</b><s>' + eur(d[2]) + '</s><span class="lbl">' + esc(d[3] || '−' + pct(d) + '%') + '</span></div>' +
-      '<div class="valid" style="color:' + (left <= 0 ? '#C2410C' : left <= 1 ? '#B45309' : '#1E7B3C') + '">' + esc(L_.ends) + ' ' + esc(fmtD(end)) + ' · ' + esc(left <= 0 ? L_.lastDay : L_.left(left)) + '</div></div>';
+    const ic = iconFor(d[0]);
+    return '<div class="deal"><div class="dtext"><div class="pn">' + esc(d[0]) + '</div><div class="price"><b>' + eur(d[1]) + '</b><s>' + eur(d[2]) + '</s><span class="lbl">' + esc(d[3] || '−' + pct(d) + '%') + '</span></div>' +
+      '<div class="valid" style="color:' + (left <= 0 ? '#C2410C' : left <= 1 ? '#B45309' : '#1E7B3C') + '">' + esc(L_.ends) + ' ' + esc(fmtD(end)) + ' · ' + esc(left <= 0 ? L_.lastDay : L_.left(left)) + '</div></div>' +
+      '<div class="pimg"><img src="img/' + ic + '.svg" alt=""' + (NONFOOD.has(ic) ? '' : ' data-q="' + esc(d[0]) + '"') + ' loading="lazy"></div></div>';
   }).join('');
   else deals = '<div class="empty">' + esc(L_.noDeals) + '</div>';
   const gm = 'https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lon + '&travelmode=walking';
   $('detail').innerHTML = '<div class="dtop"><button class="back" id="dback"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#14161A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' + esc(L_.back) + '</button></div>' +
     '<div class="dhead"><span class="logo" style="background:' + lg.col + '">' + esc(lg.txt) + '</span><div><div class="dname">' + esc(s.name) + '</div><div class="sub">' + esc(s.addr || '') + '</div></div></div>' +
-    '<div class="cards"><div class="card"><small>' + esc(L_.distance) + '</small><b>' + fmtDist(s.d) + '</b> <span style="display:inline-block;vertical-align:middle">' + arrowSvg(s.b) + '</span><br><span class="sub">' + esc(L_.walk(Math.max(1, Math.round(s.d / 80)))) + '</span></div>' +
+    '<div class="cards"><div class="card"><small>' + esc(L_.distance) + '</small><b id="ddist">' + fmtDist(s.d) + '</b> <span id="darr" style="display:inline-block;vertical-align:middle">' + arrowSvg(s.b) + '</span><br><span class="sub" id="dwalk">' + esc(L_.walk(Math.max(1, Math.round(s.d / 80)))) + '</span></div>' +
     '<div class="card"><small>' + esc(L_.open) + '</small><b style="font-size:13px">' + esc(s.hours || L_.unknown) + '</b></div></div>' +
     '<div class="deals">' + deals + '<div class="note">' + esc(srcTxt()) + '</div></div>' +
     '<div class="cta"><button class="ghost" id="droute">' + esc(L_.route) + '</button><a class="primary" href="' + gm + '" target="_blank" rel="noopener">' + esc(L_.maps) + '</a></div>';
+  loadPhotos($('detail'));
   $('dback').onclick = () => history.back();
   $('droute').onclick = () => { if (routeLine) routeLine.remove(); routeLine = L.polyline([S.pos, [s.lat, s.lon]], { color: '#FF7A2F', weight: 5, dashArray: '2 10', lineCap: 'round' }).addTo(map);
     S.follow = false; paintLocBtn(); map.fitBounds(L.latLngBounds([S.pos, [s.lat, s.lon]]).pad(0.4)); history.back(); };

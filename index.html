@@ -129,9 +129,9 @@ header{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 {
-/* ---------- deals: Folderz, opgehaald 2 dec 2026 ---------- */
+/* DATA:START — updated daily by a scheduled task. Deal = [name, newPrice, oldPrice, label, optionalEndISO]. */
 const DATA_DATE = '2026-12-02';
-const TODAY = '2026-12-02';
+const TODAY = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 const CHAINS = {
   ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-06', start: '2026-11-30',
     deals: [['AH Mandarijnen net 1 kilo', 2.29, 4.58, '1+1 gratis'], ['Alle Chocomel literpakken', 0.89, 2.99, ''], ['Alle Douwe Egberts aroma rood of décafé filterkoffie', 6.49, 10.99, ''],
@@ -153,6 +153,7 @@ const CHAINS = {
   hema:    { name: 'HEMA', short: 'HE', color: '#E30613', re: /^hema/i, end: '2026-12-07', start: null,
     deals: [['naaimachine', 47.49, 94.99, '50% korting'], ['Takkie-truien, -nachtmode en -sokken', 4.99, 7.13, '30% korting']] }
 };
+/* DATA:END */
 const OTHER = [[/etos/i, 'Etos', '#00807A'], [/aldi/i, 'Aldi', '#00205B'], [/^plus\b/i, 'Plus', '#E30613'], [/xenos/i, 'Xenos', '#111'], [/primark/i, 'Primark', '#0E9AD7'],
   [/blokker/i, 'Blokker', '#E3001B'], [/mediamarkt|media markt/i, 'MediaMarkt', '#DF0000'], [/zeeman/i, 'Zeeman', '#0067B1'], [/hoogvliet/i, 'Hoogvliet', '#F7A600'], [/vomar/i, 'Vomar', '#E2001A']];
 
@@ -166,7 +167,7 @@ const T = {
     tabDeals: 'Met deals', tabAll: 'Alle winkels', nDeals: (n) => n + (n === 1 ? ' deal' : ' deals'), none: 'Geen winkels gevonden binnen deze straal. Vergroot de straal.',
     noDealsNear: 'Geen winkels met deals in de buurt. Vergroot de straal of bekijk alle winkels.', walk: (m) => '~' + m + ' min lopen', open: 'Openingstijden', addr: 'Adres', distance: 'Afstand',
     back: 'Terug', route: 'Route', maps: 'Open in Kaarten', ends: 'Geldig t/m', lastDay: 'laatste dag', left: (n) => 'nog ' + n + (n === 1 ? ' dag' : ' dagen'), noDeals: 'Voor deze winkel hebben we nog geen aanbiedingen.',
-    src: 'Prijzen: Folderz, 2 dec 2026. Landelijke acties; kunnen per filiaal verschillen. Winkels: © OpenStreetMap.', near: (s, n) => 'Je bent vlakbij ' + s + ' · ' + n, view: 'Bekijk',
+    src: 'Prijzen: Folderz, {d}. Landelijke acties; kunnen per filiaal verschillen. Winkels: © OpenStreetMap.', near: (s, n) => 'Je bent vlakbij ' + s + ' · ' + n, view: 'Bekijk',
     loc: 'Centreer op mij', scan: 'Opnieuw scannen', unknown: 'onbekend', dirs: ['N', 'NO', 'O', 'ZO', 'Z', 'ZW', 'W', 'NW'] },
   en: { gateT: 'Find deals around you', gateP: 'Share your location. We scan nearby stores and show live how far away they are and which offers they have.', go: 'Use my location', demo: 'No location? Try Zuidplein (demo)',
     denied: 'Location denied. Allow location access for your browser in Settings and try again.', unavail: 'Location unavailable. Step outside for a moment or try again.', insecure: 'Location only works over https.',
@@ -174,7 +175,7 @@ const T = {
     tabDeals: 'With deals', tabAll: 'All stores', nDeals: (n) => n + (n === 1 ? ' deal' : ' deals'), none: 'No stores found within this radius. Increase the radius.',
     noDealsNear: 'No stores with deals nearby. Increase the radius or view all stores.', walk: (m) => '~' + m + ' min walk', open: 'Opening hours', addr: 'Address', distance: 'Distance',
     back: 'Back', route: 'Route', maps: 'Open in Maps', ends: 'Valid until', lastDay: 'last day', left: (n) => n + (n === 1 ? ' day' : ' days') + ' left', noDeals: 'We have no offers for this store yet.',
-    src: 'Prices: Folderz, 2 Dec 2026. National offers; may differ per branch. Stores: © OpenStreetMap.', near: (s, n) => 'You are close to ' + s + ' · ' + n, view: 'View',
+    src: 'Prices: Folderz, {d}. National offers; may differ per branch. Stores: © OpenStreetMap.', near: (s, n) => 'You are close to ' + s + ' · ' + n, view: 'View',
     loc: 'Center on me', scan: 'Scan again', unknown: 'unknown', dirs: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] },
   tr: { gateT: 'Çevrendeki indirimleri keşfet', gateP: 'Konumunu paylaş. Yakındaki mağazaları tarayıp ne kadar uzakta olduklarını ve hangi indirimleri olduğunu canlı gösterelim.', go: 'Konumumu kullan', demo: 'Konum yok mu? Zuidplein demosunu dene',
     denied: 'Konum izni reddedildi. Ayarlar’dan tarayıcına konum izni ver ve tekrar dene.', unavail: 'Konum alınamadı. Biraz açık alana çık ya da tekrar dene.', insecure: 'Konum yalnızca https üzerinden çalışır.',
@@ -182,7 +183,7 @@ const T = {
     tabDeals: 'İndirimli', tabAll: 'Tüm mağazalar', nDeals: (n) => n + ' indirim', none: 'Bu mesafede mağaza bulunamadı. Mesafeyi artır.',
     noDealsNear: 'Yakında indirimli mağaza yok. Mesafeyi artır ya da tüm mağazalara bak.', walk: (m) => '~' + m + ' dk yürüme', open: 'Açılış saatleri', addr: 'Adres', distance: 'Mesafe',
     back: 'Geri', route: 'Rota', maps: 'Haritalarda aç', ends: 'Son gün', lastDay: 'bugün bitiyor', left: (n) => n + ' gün kaldı', noDeals: 'Bu mağaza için henüz indirim verimiz yok.',
-    src: 'Fiyatlar: Folderz, 2 Ara 2026. Ülke geneli kampanyalar; şubeye göre değişebilir. Mağazalar: © OpenStreetMap.', near: (s, n) => s + ' çok yakında · ' + n, view: 'Gör',
+    src: 'Fiyatlar: Folderz, {d}. Ülke geneli kampanyalar; şubeye göre değişebilir. Mağazalar: © OpenStreetMap.', near: (s, n) => s + ' çok yakında · ' + n, view: 'Gör',
     loc: 'Beni ortala', scan: 'Yeniden tara', unknown: 'bilinmiyor', dirs: ['K', 'KD', 'D', 'GD', 'G', 'GB', 'B', 'KB'] }
 };
 const MN = { nl: ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'], en: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], tr: ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'] };
@@ -200,13 +201,15 @@ const day = (iso) => new Date(iso + 'T12:00:00Z');
 const fmtD = (iso) => { const d = day(iso), L = S.lang; return L === 'tr' ? d.getUTCDate() + ' ' + MN.tr[d.getUTCMonth()] + ' ' + DN.tr[d.getUTCDay()] : DN[L][d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MN[L][d.getUTCMonth()]; };
 const daysLeft = (iso) => Math.round((day(iso) - day(TODAY)) / 864e5);
 const pct = (d) => Math.round((1 - d[1] / d[2]) * 100);
+const live = (k) => CHAINS[k].deals.filter((d) => (d[4] || CHAINS[k].end) >= TODAY);
+const srcTxt = () => t().src.replace('{d}', fmtD(DATA_DATE));
 
 function hav(a, b) { const R = 6371e3, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r;
   const x = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
 function bearing(a, b) { const r = Math.PI / 180, y = Math.sin((b[1] - a[1]) * r) * Math.cos(b[0] * r);
   const x = Math.cos(a[0] * r) * Math.sin(b[0] * r) - Math.sin(a[0] * r) * Math.cos(b[0] * r) * Math.cos((b[1] - a[1]) * r); return (Math.atan2(y, x) / r + 360) % 360; }
 const fmtDist = (m) => m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1).replace('.', S.lang === 'en' ? '.' : ',') + ' km';
-const chainOf = (name, brand) => { const s = (brand || '') + ' | ' + (name || ''); for (const k in CHAINS) if (CHAINS[k].re.test(brand || '') || CHAINS[k].re.test(name || '')) return k; return null; };
+const chainOf = (name, brand) => { const s = (brand || '') + ' | ' + (name || ''); for (const k in CHAINS) if ((CHAINS[k].re.test(brand || '') || CHAINS[k].re.test(name || '')) && live(k).length) return k; return null; };
 const otherOf = (s) => { for (const o of OTHER) if (o[0].test(s || '')) return o; return null; };
 
 /* ---------- map ---------- */
@@ -308,7 +311,7 @@ async function nominatimScan(la, lo, R) {
 }
 function logoFor(s) { if (s.chain) return { txt: CHAINS[s.chain].short, col: CHAINS[s.chain].color };
   if (s.other) return { txt: s.other[1].slice(0, 2).toUpperCase(), col: s.other[2] }; return { txt: (s.name || '?').slice(0, 2).toUpperCase(), col: '#8A8F98' }; }
-function bestPct(s) { return s.chain ? Math.max(...CHAINS[s.chain].deals.map(pct)) : 0; }
+function bestPct(s) { return s.chain ? Math.max(...live(s.chain).map(pct)) : 0; }
 function drawShops() {
   shopLayer.clearLayers();
   if (radCirc) radCirc.remove();
@@ -331,7 +334,7 @@ function checkNear() {
   if (!s) return;
   S.notified[s.id] = 1;
   const c = CHAINS[s.chain];
-  $('toast').innerHTML = '<span class="logo" style="background:' + c.color + '">' + c.short + '</span><div style="flex:1"><b>' + esc(t().near(c.name, fmtDist(s.d))) + '</b><div class="sub">' + esc(t().nDeals(c.deals.length)) + ' · −' + bestPct(s) + '%</div></div><button class="ghost" style="height:44px;padding:0 14px;border-radius:12px;border:0;font-weight:800" id="toastgo">' + esc(t().view) + '</button>';
+  $('toast').innerHTML = '<span class="logo" style="background:' + c.color + '">' + c.short + '</span><div style="flex:1"><b>' + esc(t().near(c.name, fmtDist(s.d))) + '</b><div class="sub">' + esc(t().nDeals(live(s.chain).length)) + ' · −' + bestPct(s) + '%</div></div><button class="ghost" style="height:44px;padding:0 14px;border-radius:12px;border:0;font-weight:800" id="toastgo">' + esc(t().view) + '</button>';
   $('toast').classList.add('show');
   $('toastgo').onclick = () => { $('toast').classList.remove('show'); openDetail(s.id); };
   if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
@@ -353,11 +356,11 @@ function renderList() {
   else if (!items.length) html = '<div class="empty">' + esc(S.tab === 'deals' ? L_.noDealsNear : L_.none) + '</div>';
   html += items.slice(0, 80).map((s) => {
     const lg = logoFor(s), c = s.chain && CHAINS[s.chain];
-    const sub = c ? '<span class="dealtag">' + esc(L_.nDeals(c.deals.length)) + ' · −' + bestPct(s) + '%</span>' : '<span class="sub">' + esc(s.kind ? s.kind.replace(/_/g, ' ') : '') + '</span>';
+    const sub = c ? '<span class="dealtag">' + esc(L_.nDeals(live(s.chain).length)) + ' · −' + bestPct(s) + '%</span>' : '<span class="sub">' + esc(s.kind ? s.kind.replace(/_/g, ' ') : '') + '</span>';
     return '<button class="item" data-id="' + esc(s.id) + '"><span class="logo" style="background:' + lg.col + '">' + esc(lg.txt) + '</span><span class="meta"><span class="nm">' + esc(s.name) + '</span>' + sub +
       '<span class="sub">' + esc(L_.walk(Math.max(1, Math.round(s.d / 80)))) + ' · ' + L_.dirs[Math.round(s.b / 45) % 8] + '</span></span><span class="dist"><b>' + fmtDist(s.d) + '</b>' + arrowSvg(s.b) + '</span></button>';
   }).join('');
-  html += '<div class="note">' + esc(L_.src) + '</div>';
+  html += '<div class="note">' + esc(srcTxt()) + '</div>';
   $('list').innerHTML = html;
   $('list').querySelectorAll('.item').forEach((b) => b.onclick = () => openDetail(b.dataset.id));
 }
@@ -370,7 +373,7 @@ function renderDetail() {
   const s = S.shops.find((x) => x.id === S.open); if (!s) return;
   const L_ = t(), lg = logoFor(s), c = s.chain && CHAINS[s.chain];
   let deals = '';
-  if (c) deals = c.deals.slice().sort((a, b) => pct(b) - pct(a)).map((d) => {
+  if (c) deals = live(s.chain).slice().sort((a, b) => pct(b) - pct(a)).map((d) => {
     const end = d[4] || c.end, left = daysLeft(end);
     return '<div class="deal"><div class="pn">' + esc(d[0]) + '</div><div class="price"><b>' + eur(d[1]) + '</b><s>' + eur(d[2]) + '</s><span class="lbl">' + esc(d[3] || '−' + pct(d) + '%') + '</span></div>' +
       '<div class="valid" style="color:' + (left <= 0 ? '#C2410C' : left <= 1 ? '#B45309' : '#1E7B3C') + '">' + esc(L_.ends) + ' ' + esc(fmtD(end)) + ' · ' + esc(left <= 0 ? L_.lastDay : L_.left(left)) + '</div></div>';
@@ -381,7 +384,7 @@ function renderDetail() {
     '<div class="dhead"><span class="logo" style="background:' + lg.col + '">' + esc(lg.txt) + '</span><div><div class="dname">' + esc(s.name) + '</div><div class="sub">' + esc(s.addr || '') + '</div></div></div>' +
     '<div class="cards"><div class="card"><small>' + esc(L_.distance) + '</small><b>' + fmtDist(s.d) + '</b> <span style="display:inline-block;vertical-align:middle">' + arrowSvg(s.b) + '</span><br><span class="sub">' + esc(L_.walk(Math.max(1, Math.round(s.d / 80)))) + '</span></div>' +
     '<div class="card"><small>' + esc(L_.open) + '</small><b style="font-size:13px">' + esc(s.hours || L_.unknown) + '</b></div></div>' +
-    '<div class="deals">' + deals + '<div class="note">' + esc(L_.src) + '</div></div>' +
+    '<div class="deals">' + deals + '<div class="note">' + esc(srcTxt()) + '</div></div>' +
     '<div class="cta"><button class="ghost" id="droute">' + esc(L_.route) + '</button><a class="primary" href="' + gm + '" target="_blank" rel="noopener">' + esc(L_.maps) + '</a></div>';
   $('dback').onclick = () => history.back();
   $('droute').onclick = () => { if (routeLine) routeLine.remove(); routeLine = L.polyline([S.pos, [s.lat, s.lon]], { color: '#FF7A2F', weight: 5, dashArray: '2 10', lineCap: 'round' }).addTo(map);

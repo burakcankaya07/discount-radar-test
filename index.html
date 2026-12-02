@@ -256,12 +256,14 @@ async function scan() {
   S.scanning = true; S.scanErr = false; setStatus();
   const [la, lo] = S.pos, R = Math.max(S.radius, 300);
   const q = '[out:json][timeout:25];(nwr["shop"]["name"](around:' + R + ',' + la + ',' + lo + '););out center tags 400;';
-  const ends = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+  const ends = ['https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+  const ctrls = [];
+  const ask = (u) => { const c = new AbortController(); ctrls.push(c); const tm = setTimeout(() => c.abort(), 35000);
+    return fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: c.signal })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { if (!j || !j.elements) throw new Error('bad'); return j; }).finally(() => clearTimeout(tm)); };
   let js = null;
-  for (const u of ends) {
-    try { const r = await fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
-      if (r.ok) { js = await r.json(); break; } } catch (e) { /* try next */ }
-  }
+  try { js = await new Promise((res, rej) => { let fails = 0; ends.forEach((u) => ask(u).then(res, () => { if (++fails === ends.length) rej(new Error('all failed')); })); }); } catch (e) { js = null; }
+  ctrls.forEach((c) => { try { c.abort(); } catch (e) {} });
   S.scanning = false;
   if (!js) { S.scanErr = true; setStatus(); renderList(); return; }
   S.scanAt = S.pos.slice();

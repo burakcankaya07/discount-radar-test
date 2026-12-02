@@ -156,6 +156,8 @@ const CHAINS = {
 const OTHER = [[/etos/i, 'Etos', '#00807A'], [/aldi/i, 'Aldi', '#00205B'], [/^plus\b/i, 'Plus', '#E30613'], [/xenos/i, 'Xenos', '#111'], [/primark/i, 'Primark', '#0E9AD7'],
   [/blokker/i, 'Blokker', '#E3001B'], [/mediamarkt|media markt/i, 'MediaMarkt', '#DF0000'], [/zeeman/i, 'Zeeman', '#0067B1'], [/hoogvliet/i, 'Hoogvliet', '#F7A600'], [/vomar/i, 'Vomar', '#E2001A']];
 
+const ZP = [51.8869, 4.4887];
+const ZP_SHOPS = [];
 /* ---------- i18n ---------- */
 const T = {
   nl: { gateT: 'Ontdek deals om je heen', gateP: 'Deel je locatie. We scannen de winkels in de buurt en laten live zien hoe ver ze zijn en welke aanbiedingen ze hebben.', go: 'Gebruik mijn locatie', demo: 'Geen locatie? Probeer Zuidplein (demo)',
@@ -209,8 +211,8 @@ const otherOf = (s) => { for (const o of OTHER) if (o[0].test(s || '')) return o
 
 /* ---------- map ---------- */
 const map = L.map('map', { zoomControl: false, attributionControl: true }).setView([51.8875, 4.489], 15);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 20, subdomains: 'abcd',
-  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>' }).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19,
+  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
 const meIcon = L.divIcon({ className: '', html: '<div class="me"></div>', iconSize: [20, 20], iconAnchor: [10, 10] });
 let meMk = null, accCirc = null, radCirc = null, routeLine = null;
 const shopLayer = L.layerGroup().addTo(map);
@@ -258,12 +260,24 @@ async function scan() {
   const q = '[out:json][timeout:25];(nwr["shop"]["name"](around:' + R + ',' + la + ',' + lo + '););out center tags 400;';
   const ends = ['https://overpass-api.de/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
   const ctrls = [];
-  const ask = (u) => { const c = new AbortController(); ctrls.push(c); const tm = setTimeout(() => c.abort(), 35000);
+  const ask = (u) => { const c = new AbortController(); ctrls.push(c); const tm = setTimeout(() => c.abort(), 15000);
     return fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: c.signal })
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((j) => { if (!j || !j.elements) throw new Error('bad'); return j; }).finally(() => clearTimeout(tm)); };
   let js = null;
-  try { js = await new Promise((res, rej) => { let fails = 0; ends.forEach((u) => ask(u).then(res, () => { if (++fails === ends.length) rej(new Error('all failed')); })); }); } catch (e) { js = null; }
-  ctrls.forEach((c) => { try { c.abort(); } catch (e) {} });
+  for (let round = 0; round < 2 && !js; round++) {
+    if (round) await new Promise((r) => setTimeout(r, 3000));
+    try { js = await new Promise((res, rej) => { let fails = 0; ends.forEach((u) => ask(u).then(res, () => { if (++fails === ends.length) rej(new Error('all failed')); })); }); } catch (e) { js = null; }
+    ctrls.forEach((c) => { try { c.abort(); } catch (e) {} }); ctrls.length = 0;
+  }
+  if (!js) js = await nominatimScan(la, lo, R);
+  const ckey = 'dr_scan_' + la.toFixed(3) + '_' + lo.toFixed(3) + '_' + R;
+  if (js) { try { localStorage.setItem(ckey, JSON.stringify(js.elements)); localStorage.setItem('dr_scan_last', JSON.stringify({ k: ckey, p: [la, lo] })); } catch (e) {} }
+  else {
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem(ckey) || 'null'); if (!cached) { const last = JSON.parse(localStorage.getItem('dr_scan_last') || 'null'); if (last && hav(last.p, [la, lo]) < 1500) cached = JSON.parse(localStorage.getItem(last.k) || 'null'); } } catch (e) {}
+    if (!cached && hav([la, lo], ZP) < 2500) cached = ZP_SHOPS.map((x) => ({ type: 'node', id: x[0], lat: x[1], lon: x[2], tags: { name: x[3], brand: x[4], shop: x[5], 'addr:street': x[6], opening_hours: x[7] } }));
+    if (cached) js = { elements: cached };
+  }
   S.scanning = false;
   if (!js) { S.scanErr = true; setStatus(); renderList(); return; }
   S.scanAt = S.pos.slice();
@@ -276,6 +290,21 @@ async function scan() {
   }).filter((s) => s.lat && s.name && !seen.has(s.name + Math.round(s.lat * 2000) + Math.round(s.lon * 2000)) && seen.add(s.name + Math.round(s.lat * 2000) + Math.round(s.lon * 2000)));
   S.shops.forEach((s) => { s.d = hav(S.pos, [s.lat, s.lon]); s.b = bearing(S.pos, [s.lat, s.lon]); });
   drawShops(); setStatus(); renderList(); checkNear();
+}
+async function nominatimScan(la, lo, R) {
+  const dLa = R / 111320, dLo = R / (111320 * Math.cos(la * Math.PI / 180));
+  const vb = [lo - dLo, la + dLa, lo + dLo, la - dLa].map((v) => v.toFixed(5)).join(',');
+  const names = Object.values(CHAINS).map((c) => c.name).concat(['Etos', 'Aldi', 'Plus', 'Xenos', 'Primark', 'Blokker']);
+  const out = [];
+  for (const n of names) {
+    try {
+      const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=15&bounded=1&viewbox=' + vb + '&q=' + encodeURIComponent(n));
+      if (r.ok) (await r.json()).forEach((x) => { if (x.category !== 'shop' && x.class !== 'shop') return; const a = x.address || {};
+        out.push({ type: 'node', id: x.place_id, lat: +x.lat, lon: +x.lon, tags: { name: x.name || n, brand: n, shop: x.type, 'addr:street': a.road || '', 'addr:housenumber': a.house_number || '', 'addr:city': a.city || a.town || '' } }); });
+    } catch (e) { /* skip */ }
+    await new Promise((r) => setTimeout(r, 1100));
+  }
+  return out.length ? { elements: out } : null;
 }
 function logoFor(s) { if (s.chain) return { txt: CHAINS[s.chain].short, col: CHAINS[s.chain].color };
   if (s.other) return { txt: s.other[1].slice(0, 2).toUpperCase(), col: s.other[2] }; return { txt: (s.name || '?').slice(0, 2).toUpperCase(), col: '#8A8F98' }; }

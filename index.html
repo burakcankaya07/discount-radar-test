@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Discount Radar · live test</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+:root{--ink:#14161A;--bg:#fff;--soft:#F4F3EF;--line:#ECEBE6;--acc:#FF7A2F;--deal:#D2400B;--blue:#2F6BFF;--muted:#5B5F66}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid #FFC23D;outline-offset:2px}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+header{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;display:flex;flex-direction:column;gap:10px;z-index:5}
+.row{display:flex;align-items:center;gap:8px}
+.brand{font:700 19px Fredoka,sans-serif;flex:1;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.seg{display:flex;padding:3px;gap:2px;border-radius:12px;background:#2A2D35;flex:none}
+.seg button{height:32px;min-width:40px;padding:0 8px;border:0;border-radius:9px;background:transparent;color:#C9CBD0;font-size:13px;font-weight:800}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.status{font-size:13px;color:#C9CBD0;display:flex;align-items:center;gap:6px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:4px;background:#666;flex:none}.dot.on{background:#3BD16F;box-shadow:0 0 0 4px rgba(59,209,111,.25)}
+#map{flex:1 1 52%;min-height:220px;background:#E8E4DA;position:relative;z-index:1}
+.mapbtns{position:absolute;right:10px;bottom:30px;z-index:500;display:flex;flex-direction:column;gap:6px}
+.mapbtns button{width:44px;height:44px;border:0;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.mapbtns button.on{background:var(--blue)}
+#sheet{flex:1 1 48%;background:#fff;border-radius:20px 20px 0 0;margin-top:-18px;z-index:2;display:flex;flex-direction:column;box-shadow:0 -6px 18px rgba(0,0,0,.12);overflow:hidden}
+.tabs{display:flex;gap:6px;padding:14px 14px 8px;align-items:center}
+.tabs button{height:38px;padding:0 14px;border-radius:19px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:700;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs .sp{flex:1}
+#list{overflow-y:auto;padding:4px 14px calc(env(safe-area-inset-bottom) + 14px);display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:left;width:100%}
+.logo{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;background:#8A8F98}
+.meta{flex:1;display:flex;flex-direction:column;gap:1px}
+.nm{font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dealtag{font-size:12px;font-weight:800;color:var(--deal)}
+.dist{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.dist b{font:700 18px Fredoka,sans-serif;white-space:nowrap}
+.arrow{width:22px;height:22px;transition:transform .4s}
+.empty{padding:18px;border-radius:14px;background:var(--soft);font-size:14px;color:#4A4E55}
+.note{font-size:12px;color:#6B6F76;padding:4px 2px 0}
+#detail{position:fixed;inset:0;background:#fff;z-index:1000;display:none;flex-direction:column;overflow-y:auto}
+#detail.open{display:flex}
+.dtop{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 12px 8px;position:sticky;top:0;background:#fff;z-index:2}
+.back{height:44px;padding:0 14px 0 8px;border-radius:12px;border:0;background:var(--soft);display:flex;align-items:center;gap:4px;font-weight:800}
+.dhead{padding:6px 16px 0;display:flex;gap:12px;align-items:center}
+.dhead .logo{width:56px;height:56px;font-size:16px}
+.dname{font:700 22px/1.15 Fredoka,sans-serif}
+.cards{display:flex;gap:8px;padding:12px 16px 0}
+.card{flex:1;padding:10px;border-radius:12px;background:var(--soft)}
+.card small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.card b{font-size:16px}
+.deals{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.deal{padding:12px;border-radius:14px;border:1.5px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.deal .pn{font-weight:800}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font:700 22px Fredoka,sans-serif}.price s{color:#6B6F76}
+.lbl{font-size:12px;font-weight:800;color:#fff;background:var(--deal);border-radius:6px;padding:1px 7px}
+.valid{font-size:13px;font-weight:700}
+.cta{margin:auto 16px calc(env(safe-area-inset-bottom) + 16px);display:flex;gap:8px}
+.cta a,.cta button{flex:1;height:52px;border-radius:14px;border:0;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:16px;text-decoration:none}
+.primary{background:var(--acc);color:#fff}.ghost{background:var(--soft);color:var(--ink)}
+#gate{position:fixed;inset:0;z-index:2000;background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:28px;gap:16px}
+#gate h1{font:700 30px/1.1 Fredoka,sans-serif;margin:0}
+#gate p{margin:0;color:#C9CBD0;font-size:16px}
+#gate .big{height:56px;border-radius:16px;border:0;background:var(--acc);color:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px}
+#gate .link{background:none;border:0;color:#C9CBD0;text-decoration:underline;font-size:15px;height:44px}
+#gate .err{color:#FFB199;font-size:14px;min-height:20px}
+.radar{width:120px;height:120px;position:relative;margin-bottom:8px}
+.radar i{position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);animation:pulse 2.4s ease-out infinite;opacity:0}
+.radar i:nth-child(2){animation-delay:.8s}.radar i:nth-child(3){animation-delay:1.6s}
+.radar b{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--acc)}
+@keyframes pulse{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1);opacity:0}}
+#toast{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 10px);z-index:1500;background:#fff;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.3);padding:12px;display:none;align-items:center;gap:10px}
+#toast.show{display:flex;animation:drop .4s ease-out}
+@keyframes drop{from{transform:translateY(-20px);opacity:0}to{transform:none;opacity:1}}
+.pin{display:flex;flex-direction:column;align-items:center}
+.pin span{display:flex;align-items:center;gap:4px;padding:3px 7px 3px 3px;border-radius:10px;background:#fff;border:2px solid var(--deal);box-shadow:0 3px 8px rgba(0,0,0,.25);font:800 12px Manrope,sans-serif;white-space:nowrap;color:var(--deal)}
+.pin span i{width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:9px}
+.pin em{width:2px;height:7px;background:var(--deal)}
+.me{width:20px;height:20px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,107,255,.25)}
+.leaflet-control-attribution{font-size:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="row">
+      <div class="brand"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#FF7A2F" stroke-width="2"/><circle cx="13" cy="13" r="6" fill="none" stroke="#FF7A2F" stroke-width="2" opacity=".6"/><circle cx="13" cy="13" r="2.5" fill="#FF7A2F"/></svg>Discount Radar</div>
+      <div class="seg" id="langs" role="group"></div>
+    </div>
+    <div class="row">
+      <div class="status"><span class="dot" id="gpsdot"></span><span id="statustxt"></span></div>
+      <div class="seg" id="radius" role="group"></div>
+    </div>
+  </header>
+  <div id="map">
+    <div class="mapbtns">
+      <button id="btnLoc" aria-label=""><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      <button id="btnScan" aria-label=""><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="#14161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+  <section id="sheet">
+    <div class="tabs" id="tabs"></div>
+    <div id="list"></div>
+  </section>
+</div>
+
+<div id="detail" role="dialog" aria-modal="true"></div>
+<div id="toast" role="status"></div>
+
+<div id="gate">
+  <div class="radar" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+  <h1 id="g_t"></h1>
+  <p id="g_p"></p>
+  <button class="big" id="g_go"></button>
+  <div class="err" id="g_err"></div>
+  <button class="link" id="g_demo"></button>
+  <div class="seg" id="glangs" role="group" style="align-self:flex-start"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+{
+/* ---------- deals: Folderz, opgehaald 2 dec 2026 ---------- */
+const DATA_DATE = '2026-12-02';
+const TODAY = '2026-12-02';
+const CHAINS = {
+  ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-06', start: '2026-11-30',
+    deals: [['AH Mandarijnen net 1 kilo', 2.29, 4.58, '1+1 gratis'], ['Alle Chocomel literpakken', 0.89, 2.99, ''], ['Alle Douwe Egberts aroma rood of décafé filterkoffie', 6.49, 10.99, ''],
+      ['AH Rundergehakt 500 gram', 4.49, 5.31, ''], ['AH Liefde & Passie speltbrood heel', 1.49, 3.19, '53% korting'], ['AH Geschrapt worteltjes grootverpakking 500 gram', 1.29, 1.79, '']] },
+  jumbo:   { name: 'Jumbo', short: 'JU', color: '#E8B500', re: /jumbo/i, end: '2026-12-08', start: '2026-12-02',
+    deals: [['Alle Unox of Conimex soep in zak', 3.12, 9.45, '1+2 gratis'], ['Becel', 3.75, 7.50, '1+1 gratis'], ['Alle Magnum', 6.99, 13.98, '1+1 gratis'],
+      ['Johma salades', 5.99, 12.45, '-52%'], ['La Place slagroom', 6.49, 8.49, ''], ["Lay's Megabox", 5.99, 7.99, '']] },
+  lidl:    { name: 'Lidl', short: 'LI', color: '#0050AA', re: /lidl/i, end: '2026-12-07', start: null,
+    deals: [['Hero Cassis', 1.18, 2.69, ''], ['Esmara Lange dames winterjas', 15.99, 25.99, '-38%'], ['Parkside tapijtreiniger', 49.99, 74.99, '-33%'],
+      ["Deluxe/Vemondo Alle gourmetmini's", 1.27, 1.69, '-25%'], ['Livarno Opvouwbaar matras', 29.99, 35.99, '-17%'], ['Parkside Mini-compressor', 29.99, 35.99, '-17%']] },
+  dirk:    { name: 'Dirk', short: 'DI', color: '#D7182A', re: /dirk/i, end: '2026-12-08', start: '2026-12-02',
+    deals: [['De Cecco pasta', 1.29, 3.15, '59% korting'], ['Wasbaar winterdekbed 2-in-1', 9.99, 19.99, ''], ['Gevoerde laarzen', 14.99, 27.99, ''], ['Oplaadbare precisietrimmer', 6.99, 12.99, '']] },
+  action:  { name: 'Action', short: 'AC', color: '#1D4F9C', re: /^action\b/i, end: '2026-12-02', start: null,
+    deals: [['Kabelbox met stekkerdoos', 11.95, 14.95, ''], ['LSC Smart Connect solar PTZ buitencamera', 29.95, 39.95, ''], ['Max & More luxe make-upbox', 14.67, 19.99, ''],
+      ['Luxe krans', 5.95, 7.95, ''], ['Cascade kerstverlichting', 7.95, 8.95, ''], ['Mentos World Flavours', 2.99, 3.39, '']] },
+  kruidvat:{ name: 'Kruidvat', short: 'KV', color: '#E2001A', re: /kruidvat/i, end: '2026-12-13', start: null,
+    deals: [['Gillette Labs Body trimmer i3', 27.49, 54.99, '50% korting'], ['Elmex en Meridol mondverzorging', 9.98, 19.96, ''], ['Milka Midsize', 1.99, 3.79, ''],
+      ['Bolsius Theelichten', 27.99, 44.94, ''], ["Côte d'Or Chocolade Mini Bouchée Pralines", 16.49, 21.99, '25% korting', '2026-12-06'], ['Tena Pants Protect+ Maxi Incontinentiebroekjes', 17.99, 19.99, '10% korting']] },
+  hema:    { name: 'HEMA', short: 'HE', color: '#E30613', re: /^hema/i, end: '2026-12-07', start: null,
+    deals: [['naaimachine', 47.49, 94.99, '50% korting'], ['Takkie-truien, -nachtmode en -sokken', 4.99, 7.13, '30% korting']] }
+};
+const OTHER = [[/etos/i, 'Etos', '#00807A'], [/aldi/i, 'Aldi', '#00205B'], [/^plus\b/i, 'Plus', '#E30613'], [/xenos/i, 'Xenos', '#111'], [/primark/i, 'Primark', '#0E9AD7'],
+  [/blokker/i, 'Blokker', '#E3001B'], [/mediamarkt|media markt/i, 'MediaMarkt', '#DF0000'], [/zeeman/i, 'Zeeman', '#0067B1'], [/hoogvliet/i, 'Hoogvliet', '#F7A600'], [/vomar/i, 'Vomar', '#E2001A']];
+
+/* ---------- i18n ---------- */
+const T = {
+  nl: { gateT: 'Ontdek deals om je heen', gateP: 'Deel je locatie. We scannen de winkels in de buurt en laten live zien hoe ver ze zijn en welke aanbiedingen ze hebben.', go: 'Gebruik mijn locatie', demo: 'Geen locatie? Probeer Zuidplein (demo)',
+    denied: 'Locatie geweigerd. Zet locatietoegang aan voor je browser in Instellingen en probeer opnieuw.', unavail: 'Locatie niet beschikbaar. Ga even naar buiten of probeer opnieuw.', insecure: 'Locatie werkt alleen via https.',
+    locating: 'Locatie zoeken…', live: (a) => 'Live · ±' + a + ' m', demoMode: 'Demo · Zuidplein', scanning: 'Winkels scannen…', scanErr: 'Scannen mislukt. Tik op vernieuwen.',
+    tabDeals: 'Met deals', tabAll: 'Alle winkels', nDeals: (n) => n + (n === 1 ? ' deal' : ' deals'), none: 'Geen winkels gevonden binnen deze straal. Vergroot de straal.',
+    noDealsNear: 'Geen winkels met deals in de buurt. Vergroot de straal of bekijk alle winkels.', walk: (m) => '~' + m + ' min lopen', open: 'Openingstijden', addr: 'Adres', distance: 'Afstand',
+    back: 'Terug', route: 'Route', maps: 'Open in Kaarten', ends: 'Geldig t/m', lastDay: 'laatste dag', left: (n) => 'nog ' + n + (n === 1 ? ' dag' : ' dagen'), noDeals: 'Voor deze winkel hebben we nog geen aanbiedingen.',
+    src: 'Prijzen: Folderz, 2 dec 2026. Landelijke acties; kunnen per filiaal verschillen. Winkels: © OpenStreetMap.', near: (s, n) => 'Je bent vlakbij ' + s + ' · ' + n, view: 'Bekijk',
+    loc: 'Centreer op mij', scan: 'Opnieuw scannen', unknown: 'onbekend', dirs: ['N', 'NO', 'O', 'ZO', 'Z', 'ZW', 'W', 'NW'] },
+  en: { gateT: 'Find deals around you', gateP: 'Share your location. We scan nearby stores and show live how far away they are and which offers they have.', go: 'Use my location', demo: 'No location? Try Zuidplein (demo)',
+    denied: 'Location denied. Allow location access for your browser in Settings and try again.', unavail: 'Location unavailable. Step outside for a moment or try again.', insecure: 'Location only works over https.',
+    locating: 'Finding location…', live: (a) => 'Live · ±' + a + ' m', demoMode: 'Demo · Zuidplein', scanning: 'Scanning stores…', scanErr: 'Scan failed. Tap refresh.',
+    tabDeals: 'With deals', tabAll: 'All stores', nDeals: (n) => n + (n === 1 ? ' deal' : ' deals'), none: 'No stores found within this radius. Increase the radius.',
+    noDealsNear: 'No stores with deals nearby. Increase the radius or view all stores.', walk: (m) => '~' + m + ' min walk', open: 'Opening hours', addr: 'Address', distance: 'Distance',
+    back: 'Back', route: 'Route', maps: 'Open in Maps', ends: 'Valid until', lastDay: 'last day', left: (n) => n + (n === 1 ? ' day' : ' days') + ' left', noDeals: 'We have no offers for this store yet.',
+    src: 'Prices: Folderz, 2 Dec 2026. National offers; may differ per branch. Stores: © OpenStreetMap.', near: (s, n) => 'You are close to ' + s + ' · ' + n, view: 'View',
+    loc: 'Center on me', scan: 'Scan again', unknown: 'unknown', dirs: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] },
+  tr: { gateT: 'Çevrendeki indirimleri keşfet', gateP: 'Konumunu paylaş. Yakındaki mağazaları tarayıp ne kadar uzakta olduklarını ve hangi indirimleri olduğunu canlı gösterelim.', go: 'Konumumu kullan', demo: 'Konum yok mu? Zuidplein demosunu dene',
+    denied: 'Konum izni reddedildi. Ayarlar’dan tarayıcına konum izni ver ve tekrar dene.', unavail: 'Konum alınamadı. Biraz açık alana çık ya da tekrar dene.', insecure: 'Konum yalnızca https üzerinden çalışır.',
+    locating: 'Konum aranıyor…', live: (a) => 'Canlı · ±' + a + ' m', demoMode: 'Demo · Zuidplein', scanning: 'Mağazalar taranıyor…', scanErr: 'Tarama başarısız. Yenile’ye dokun.',
+    tabDeals: 'İndirimli', tabAll: 'Tüm mağazalar', nDeals: (n) => n + ' indirim', none: 'Bu mesafede mağaza bulunamadı. Mesafeyi artır.',
+    noDealsNear: 'Yakında indirimli mağaza yok. Mesafeyi artır ya da tüm mağazalara bak.', walk: (m) => '~' + m + ' dk yürüme', open: 'Açılış saatleri', addr: 'Adres', distance: 'Mesafe',
+    back: 'Geri', route: 'Rota', maps: 'Haritalarda aç', ends: 'Son gün', lastDay: 'bugün bitiyor', left: (n) => n + ' gün kaldı', noDeals: 'Bu mağaza için henüz indirim verimiz yok.',
+    src: 'Fiyatlar: Folderz, 2 Ara 2026. Ülke geneli kampanyalar; şubeye göre değişebilir. Mağazalar: © OpenStreetMap.', near: (s, n) => s + ' çok yakında · ' + n, view: 'Gör',
+    loc: 'Beni ortala', scan: 'Yeniden tara', unknown: 'bilinmiyor', dirs: ['K', 'KD', 'D', 'GD', 'G', 'GB', 'B', 'KB'] }
+};
+const MN = { nl: ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'], en: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], tr: ['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'] };
+const DN = { nl: ['zo','ma','di','wo','do','vr','za'], en: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], tr: ['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'] };
+
+/* ---------- state ---------- */
+const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+const S = { lang: store('dr_lang') || ((navigator.language || 'nl').slice(0, 2) === 'tr' ? 'tr' : (navigator.language || '').slice(0, 2) === 'en' ? 'en' : 'nl'),
+  radius: +(store('dr_radius') || 1000), tab: 'deals', pos: null, acc: null, demo: false, shops: [], scanAt: null, scanning: false, scanErr: false, follow: true, notified: {}, open: null, watch: null };
+const t = () => T[S.lang];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const eur = (n) => '€' + (S.lang === 'en' ? n.toFixed(2) : n.toFixed(2).replace('.', ','));
+const day = (iso) => new Date(iso + 'T12:00:00Z');
+const fmtD = (iso) => { const d = day(iso), L = S.lang; return L === 'tr' ? d.getUTCDate() + ' ' + MN.tr[d.getUTCMonth()] + ' ' + DN.tr[d.getUTCDay()] : DN[L][d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MN[L][d.getUTCMonth()]; };
+const daysLeft = (iso) => Math.round((day(iso) - day(TODAY)) / 864e5);
+const pct = (d) => Math.round((1 - d[1] / d[2]) * 100);
+
+function hav(a, b) { const R = 6371e3, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r;
+  const x = Math.sin(dLa / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
+function bearing(a, b) { const r = Math.PI / 180, y = Math.sin((b[1] - a[1]) * r) * Math.cos(b[0] * r);
+  const x = Math.cos(a[0] * r) * Math.sin(b[0] * r) - Math.sin(a[0] * r) * Math.cos(b[0] * r) * Math.cos((b[1] - a[1]) * r); return (Math.atan2(y, x) / r + 360) % 360; }
+const fmtDist = (m) => m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1).replace('.', S.lang === 'en' ? '.' : ',') + ' km';
+const chainOf = (name, brand) => { const s = (brand || '') + ' | ' + (name || ''); for (const k in CHAINS) if (CHAINS[k].re.test(brand || '') || CHAINS[k].re.test(name || '')) return k; return null; };
+const otherOf = (s) => { for (const o of OTHER) if (o[0].test(s || '')) return o; return null; };
+
+/* ---------- map ---------- */
+const map = L.map('map', { zoomControl: false, attributionControl: true }).setView([51.8875, 4.489], 15);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 20, subdomains: 'abcd',
+  attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>' }).addTo(map);
+const meIcon = L.divIcon({ className: '', html: '<div class="me"></div>', iconSize: [20, 20], iconAnchor: [10, 10] });
+let meMk = null, accCirc = null, radCirc = null, routeLine = null;
+const shopLayer = L.layerGroup().addTo(map);
+map.on('dragstart', () => { S.follow = false; paintLocBtn(); });
+
+/* ---------- location ---------- */
+function startGPS() {
+  $('g_err').textContent = '';
+  if (!window.isSecureContext) { $('g_err').textContent = t().insecure; return; }
+  if (!navigator.geolocation) { $('g_err').textContent = t().unavail; return; }
+  $('g_go').disabled = true; $('g_go').textContent = t().locating;
+  S.watch = navigator.geolocation.watchPosition((p) => {
+    const first = !S.pos;
+    S.demo = false; S.pos = [p.coords.latitude, p.coords.longitude]; S.acc = Math.round(p.coords.accuracy);
+    if (first) { $('gate').style.display = 'none'; map.setView(S.pos, 16); scan(); }
+    onMove();
+  }, (e) => {
+    $('g_go').disabled = false; $('g_go').textContent = t().go;
+    $('g_err').textContent = e.code === 1 ? t().denied : t().unavail;
+    if (S.pos) setStatus();
+  }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+}
+function startDemo() {
+  S.demo = true; S.pos = [51.8869, 4.4887]; S.acc = 15; $('gate').style.display = 'none'; map.setView(S.pos, 16); scan(); onMove();
+}
+function onMove() {
+  if (!S.pos) return;
+  if (!meMk) { meMk = L.marker(S.pos, { icon: meIcon, zIndexOffset: 1000, keyboard: false }).addTo(map); accCirc = L.circle(S.pos, { radius: S.acc, color: '#2F6BFF', weight: 1, fillOpacity: .08 }).addTo(map); }
+  meMk.setLatLng(S.pos); accCirc.setLatLng(S.pos).setRadius(S.acc || 10);
+  if (S.follow) map.panTo(S.pos, { animate: true });
+  if (S.scanAt && hav(S.scanAt, S.pos) > S.radius * 0.4 && !S.scanning) scan();
+  S.shops.forEach((s) => { s.d = hav(S.pos, [s.lat, s.lon]); s.b = bearing(S.pos, [s.lat, s.lon]); });
+  checkNear(); setStatus(); renderList(); if (S.open) renderDetail();
+}
+function setStatus() {
+  $('gpsdot').className = 'dot' + (S.pos && !S.demo ? ' on' : '');
+  $('statustxt').textContent = S.scanning ? t().scanning : S.scanErr ? t().scanErr : S.demo ? t().demoMode : S.pos ? t().live(S.acc) : t().locating;
+}
+
+/* ---------- scan (OpenStreetMap / Overpass) ---------- */
+async function scan() {
+  if (!S.pos) return;
+  S.scanning = true; S.scanErr = false; setStatus();
+  const [la, lo] = S.pos, R = Math.max(S.radius, 300);
+  const q = '[out:json][timeout:25];(nwr["shop"]["name"](around:' + R + ',' + la + ',' + lo + '););out center tags 400;';
+  const ends = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+  let js = null;
+  for (const u of ends) {
+    try { const r = await fetch(u, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
+      if (r.ok) { js = await r.json(); break; } } catch (e) { /* try next */ }
+  }
+  S.scanning = false;
+  if (!js) { S.scanErr = true; setStatus(); renderList(); return; }
+  S.scanAt = S.pos.slice();
+  const seen = new Set();
+  S.shops = js.elements.map((e) => {
+    const g = e.center || e, tg = e.tags || {};
+    const ck = chainOf(tg.name, tg.brand), ot = ck ? null : otherOf((tg.brand || '') + ' ' + (tg.name || ''));
+    const street = [tg['addr:street'], tg['addr:housenumber']].filter(Boolean).join(' ');
+    return { id: e.type + e.id, lat: g.lat, lon: g.lon, name: tg.name, chain: ck, other: ot, kind: tg.shop, hours: tg.opening_hours || '', addr: street + (tg['addr:city'] ? ', ' + tg['addr:city'] : '') };
+  }).filter((s) => s.lat && s.name && !seen.has(s.name + Math.round(s.lat * 2000) + Math.round(s.lon * 2000)) && seen.add(s.name + Math.round(s.lat * 2000) + Math.round(s.lon * 2000)));
+  S.shops.forEach((s) => { s.d = hav(S.pos, [s.lat, s.lon]); s.b = bearing(S.pos, [s.lat, s.lon]); });
+  drawShops(); setStatus(); renderList(); checkNear();
+}
+function logoFor(s) { if (s.chain) return { txt: CHAINS[s.chain].short, col: CHAINS[s.chain].color };
+  if (s.other) return { txt: s.other[1].slice(0, 2).toUpperCase(), col: s.other[2] }; return { txt: (s.name || '?').slice(0, 2).toUpperCase(), col: '#8A8F98' }; }
+function bestPct(s) { return s.chain ? Math.max(...CHAINS[s.chain].deals.map(pct)) : 0; }
+function drawShops() {
+  shopLayer.clearLayers();
+  if (radCirc) radCirc.remove();
+  radCirc = L.circle(S.scanAt, { radius: S.radius, color: '#FF7A2F', weight: 1.5, dashArray: '6 6', fill: false, interactive: false }).addTo(map);
+  S.shops.forEach((s) => {
+    const lg = logoFor(s);
+    if (s.chain) {
+      const ic = L.divIcon({ className: '', html: '<div class="pin"><span><i style="background:' + lg.col + '">' + esc(lg.txt) + '</i>−' + bestPct(s) + '%</span><em></em></div>', iconSize: [70, 34], iconAnchor: [35, 34] });
+      L.marker([s.lat, s.lon], { icon: ic, zIndexOffset: 500, title: s.name }).on('click', () => openDetail(s.id)).addTo(shopLayer);
+    } else {
+      L.circleMarker([s.lat, s.lon], { radius: 5, color: '#fff', weight: 1.5, fillColor: lg.col, fillOpacity: .9 }).on('click', () => openDetail(s.id)).bindTooltip(esc(s.name)).addTo(shopLayer);
+    }
+  });
+}
+
+/* ---------- near alerts ---------- */
+function checkNear() {
+  if (!S.pos) return;
+  const s = S.shops.filter((x) => x.chain && x.d < 120 && !S.notified[x.id]).sort((a, b) => a.d - b.d)[0];
+  if (!s) return;
+  S.notified[s.id] = 1;
+  const c = CHAINS[s.chain];
+  $('toast').innerHTML = '<span class="logo" style="background:' + c.color + '">' + c.short + '</span><div style="flex:1"><b>' + esc(t().near(c.name, fmtDist(s.d))) + '</b><div class="sub">' + esc(t().nDeals(c.deals.length)) + ' · −' + bestPct(s) + '%</div></div><button class="ghost" style="height:44px;padding:0 14px;border-radius:12px;border:0;font-weight:800" id="toastgo">' + esc(t().view) + '</button>';
+  $('toast').classList.add('show');
+  $('toastgo').onclick = () => { $('toast').classList.remove('show'); openDetail(s.id); };
+  if (navigator.vibrate) navigator.vibrate([80, 60, 80]);
+  clearTimeout(checkNear.tm); checkNear.tm = setTimeout(() => $('toast').classList.remove('show'), 8000);
+}
+
+/* ---------- list ---------- */
+function arrowSvg(b) { return '<svg class="arrow" viewBox="0 0 24 24" style="transform:rotate(' + Math.round(b) + 'deg)" aria-hidden="true"><path d="M12 3l6 16-6-4-6 4z" fill="#2F6BFF"/></svg>'; }
+function renderList() {
+  const L_ = t();
+  $('tabs').innerHTML = [['deals', L_.tabDeals], ['all', L_.tabAll]].map((x) => '<button aria-pressed="' + (S.tab === x[0]) + '" data-tab="' + x[0] + '">' + esc(x[1]) + '</button>').join('') + '<span class="sp"></span>';
+  $('tabs').querySelectorAll('button').forEach((b) => b.onclick = () => { S.tab = b.dataset.tab; renderList(); });
+  if (!S.pos) { $('list').innerHTML = ''; return; }
+  let items = S.shops.filter((s) => s.d <= S.radius * 1.15);
+  if (S.tab === 'deals') items = items.filter((s) => s.chain);
+  items.sort((a, b) => a.d - b.d);
+  let html = '';
+  if (S.scanning && !S.shops.length) html = '<div class="empty">' + esc(L_.scanning) + '</div>';
+  else if (!items.length) html = '<div class="empty">' + esc(S.tab === 'deals' ? L_.noDealsNear : L_.none) + '</div>';
+  html += items.slice(0, 80).map((s) => {
+    const lg = logoFor(s), c = s.chain && CHAINS[s.chain];
+    const sub = c ? '<span class="dealtag">' + esc(L_.nDeals(c.deals.length)) + ' · −' + bestPct(s) + '%</span>' : '<span class="sub">' + esc(s.kind ? s.kind.replace(/_/g, ' ') : '') + '</span>';
+    return '<button class="item" data-id="' + esc(s.id) + '"><span class="logo" style="background:' + lg.col + '">' + esc(lg.txt) + '</span><span class="meta"><span class="nm">' + esc(s.name) + '</span>' + sub +
+      '<span class="sub">' + esc(L_.walk(Math.max(1, Math.round(s.d / 80)))) + ' · ' + L_.dirs[Math.round(s.b / 45) % 8] + '</span></span><span class="dist"><b>' + fmtDist(s.d) + '</b>' + arrowSvg(s.b) + '</span></button>';
+  }).join('');
+  html += '<div class="note">' + esc(L_.src) + '</div>';
+  $('list').innerHTML = html;
+  $('list').querySelectorAll('.item').forEach((b) => b.onclick = () => openDetail(b.dataset.id));
+}
+
+/* ---------- detail ---------- */
+function openDetail(id) { S.open = id; renderDetail(); $('detail').classList.add('open'); history.pushState({ d: 1 }, ''); }
+function closeDetail() { S.open = null; $('detail').classList.remove('open'); if (routeLine) { routeLine.remove(); routeLine = null; } }
+window.addEventListener('popstate', () => { if (S.open) closeDetail(); });
+function renderDetail() {
+  const s = S.shops.find((x) => x.id === S.open); if (!s) return;
+  const L_ = t(), lg = logoFor(s), c = s.chain && CHAINS[s.chain];
+  let deals = '';
+  if (c) deals = c.deals.slice().sort((a, b) => pct(b) - pct(a)).map((d) => {
+    const end = d[4] || c.end, left = daysLeft(end);
+    return '<div class="deal"><div class="pn">' + esc(d[0]) + '</div><div class="price"><b>' + eur(d[1]) + '</b><s>' + eur(d[2]) + '</s><span class="lbl">' + esc(d[3] || '−' + pct(d) + '%') + '</span></div>' +
+      '<div class="valid" style="color:' + (left <= 0 ? '#C2410C' : left <= 1 ? '#B45309' : '#1E7B3C') + '">' + esc(L_.ends) + ' ' + esc(fmtD(end)) + ' · ' + esc(left <= 0 ? L_.lastDay : L_.left(left)) + '</div></div>';
+  }).join('');
+  else deals = '<div class="empty">' + esc(L_.noDeals) + '</div>';
+  const gm = 'https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lon + '&travelmode=walking';
+  $('detail').innerHTML = '<div class="dtop"><button class="back" id="dback"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#14161A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' + esc(L_.back) + '</button></div>' +
+    '<div class="dhead"><span class="logo" style="background:' + lg.col + '">' + esc(lg.txt) + '</span><div><div class="dname">' + esc(s.name) + '</div><div class="sub">' + esc(s.addr || '') + '</div></div></div>' +
+    '<div class="cards"><div class="card"><small>' + esc(L_.distance) + '</small><b>' + fmtDist(s.d) + '</b> <span style="display:inline-block;vertical-align:middle">' + arrowSvg(s.b) + '</span><br><span class="sub">' + esc(L_.walk(Math.max(1, Math.round(s.d / 80)))) + '</span></div>' +
+    '<div class="card"><small>' + esc(L_.open) + '</small><b style="font-size:13px">' + esc(s.hours || L_.unknown) + '</b></div></div>' +
+    '<div class="deals">' + deals + '<div class="note">' + esc(L_.src) + '</div></div>' +
+    '<div class="cta"><button class="ghost" id="droute">' + esc(L_.route) + '</button><a class="primary" href="' + gm + '" target="_blank" rel="noopener">' + esc(L_.maps) + '</a></div>';
+  $('dback').onclick = () => history.back();
+  $('droute').onclick = () => { if (routeLine) routeLine.remove(); routeLine = L.polyline([S.pos, [s.lat, s.lon]], { color: '#FF7A2F', weight: 5, dashArray: '2 10', lineCap: 'round' }).addTo(map);
+    S.follow = false; paintLocBtn(); map.fitBounds(L.latLngBounds([S.pos, [s.lat, s.lon]]).pad(0.4)); history.back(); };
+}
+
+/* ---------- controls ---------- */
+function paintLocBtn() { $('btnLoc').classList.toggle('on', S.follow); $('btnLoc').style.color = S.follow ? '#fff' : '#2F6BFF'; }
+$('btnLoc').onclick = () => { S.follow = true; paintLocBtn(); if (S.pos) map.setView(S.pos, Math.max(map.getZoom(), 17)); };
+$('btnScan').onclick = () => scan();
+function renderChrome() {
+  const L_ = t();
+  document.documentElement.lang = S.lang;
+  const segs = (el) => { $(el).innerHTML = ['nl', 'en', 'tr'].map((l) => '<button aria-pressed="' + (S.lang === l) + '" data-l="' + l + '">' + l.toUpperCase() + '</button>').join('');
+    $(el).querySelectorAll('button').forEach((b) => b.onclick = () => { S.lang = b.dataset.l; store('dr_lang', S.lang); renderAll(); }); };
+  segs('langs'); segs('glangs');
+  $('radius').innerHTML = [500, 1000, 2000].map((r) => '<button aria-pressed="' + (S.radius === r) + '" data-r="' + r + '">' + (r < 1000 ? r + ' m' : r / 1000 + ' km') + '</button>').join('');
+  $('radius').querySelectorAll('button').forEach((b) => b.onclick = () => { S.radius = +b.dataset.r; store('dr_radius', S.radius); renderChrome(); scan(); });
+  $('g_t').textContent = L_.gateT; $('g_p').textContent = L_.gateP; if (!$('g_go').disabled) $('g_go').textContent = L_.go; $('g_demo').textContent = L_.demo;
+  $('btnLoc').setAttribute('aria-label', L_.loc); $('btnScan').setAttribute('aria-label', L_.scan);
+}
+function renderAll() { renderChrome(); setStatus(); renderList(); if (S.open) renderDetail(); }
+$('g_go').onclick = startGPS;
+$('g_demo').onclick = startDemo;
+renderAll(); paintLocBtn();
+}
+</script>
+</body>
+</html>

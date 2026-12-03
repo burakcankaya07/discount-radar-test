@@ -134,28 +134,29 @@ header{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 
 <script>
 {
 /* DATA:START — updated daily by a scheduled task. Deal = [name, newPrice, oldPrice, label, optionalEndISO]. */
-const DATA_DATE = '2026-12-02';
+const DATA_DATE = '2026-12-03';
 const TODAY = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 const CHAINS = {
-  ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-06', start: '2026-11-30',
+  ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-07', start: '2026-11-30',
     deals: [['AH Mandarijnen net 1 kilo', 2.29, 4.58, '1+1 gratis'], ['Alle Chocomel literpakken', 0.89, 2.99, ''], ['Alle Douwe Egberts aroma rood of décafé filterkoffie', 6.49, 10.99, ''],
-      ['AH Rundergehakt 500 gram', 4.49, 5.31, ''], ['AH Liefde & Passie speltbrood heel', 1.49, 3.19, '53% korting'], ['AH Geschrapt worteltjes grootverpakking 500 gram', 1.29, 1.79, '']] },
-  jumbo:   { name: 'Jumbo', short: 'JU', color: '#E8B500', re: /jumbo/i, end: '2026-12-08', start: '2026-12-02',
-    deals: [['Alle Unox of Conimex soep in zak', 3.12, 9.45, '1+2 gratis'], ['Becel', 3.75, 7.50, '1+1 gratis'], ['Alle Magnum', 6.99, 13.98, '1+1 gratis'],
-      ['Johma salades', 5.99, 12.45, '-52%'], ['La Place slagroom', 6.49, 8.49, ''], ["Lay's Megabox", 5.99, 7.99, '']] },
-  lidl:    { name: 'Lidl', short: 'LI', color: '#0050AA', re: /lidl/i, end: '2026-12-07', start: null,
-    deals: [['Hero Cassis', 1.18, 2.69, ''], ['Esmara Lange dames winterjas', 15.99, 25.99, '-38%'], ['Parkside tapijtreiniger', 49.99, 74.99, '-33%'],
-      ["Deluxe/Vemondo Alle gourmetmini's", 1.27, 1.69, '-25%'], ['Livarno Opvouwbaar matras', 29.99, 35.99, '-17%'], ['Parkside Mini-compressor', 29.99, 35.99, '-17%']] },
-  dirk:    { name: 'Dirk', short: 'DI', color: '#D7182A', re: /dirk/i, end: '2026-12-08', start: '2026-12-02',
-    deals: [['De Cecco pasta', 1.29, 3.15, '59% korting'], ['Wasbaar winterdekbed 2-in-1', 9.99, 19.99, ''], ['Gevoerde laarzen', 14.99, 27.99, ''], ['Oplaadbare precisietrimmer', 6.99, 12.99, '']] },
+      ['AH Rundergehakt 500 gram', 4.49, 5.31, ''], ['AH Liefde & Passie speltbrood heel', 1.49, 3.19, '53% korting'], ['Alle AH Borrelhapjes', 5.99, 11.97, '']] },
+  jumbo:   { name: 'Jumbo', short: 'JU', color: '#E8B500', re: /jumbo/i, end: '2026-12-09', start: '2026-12-02',
+    deals: [['Alle Unox of Conimex soep in zak', 3.12, 9.45, '1+2 GRATIS'], ['Becel', 3.75, 7.50, '1+1 GRATIS'], ['La Place slagroom', 6.49, 8.49, ''],
+      ["Lay's Megabox", 5.99, 7.99, ''], ['Johma salades', 5.99, 12.45, '-52%'], ['Alle Magnum', 6.99, 13.98, '1+1 GRATIS']] },
+  lidl:    { name: 'Lidl', short: 'LI', color: '#0050AA', re: /lidl/i, end: '2026-12-07', start: '2026-11-30',
+    deals: [["Deluxe/Vemondo Alle gourmetmini's", 1.27, 1.69, '-25%'], ['Hero Cassis', 1.18, 2.69, ''], ['Esmara Lange dames winterjas', 15.99, 25.99, '-38%'],
+      ['Livarno Opvouwbaar matras', 29.99, 35.99, '-17%'], ['Verspakketten soep', 3.49, 4.49, '-22%'], ['Silver-Crest Gourmet-stel', 29.99, 39.99, '-25%']] },
+  dirk:    { name: 'Dirk', short: 'DI', color: '#D7182A', re: /dirk/i, end: '2026-12-09', start: '2026-12-02',
+    deals: [['Gevoerde laarzen', 14.99, 27.99, ''], ['Wasbaar winterdekbed 2-in-1', 9.99, 19.99, ''], ['Oplaadbare precisietrimmer', 6.99, 12.99, ''],
+      ['Nexxt multifunctionele mini stofzuiger 4-in-1', 7.99, 15.99, ''], ['Becel vloeibaar', 1.99, 3.35, ''], ['De Cecco pasta', 1.29, 3.15, '59% KORTING']] },
   action:  { name: 'Action', short: 'AC', color: '#1D4F9C', re: /^action\b/i, end: '2026-12-02', start: null,
     deals: [['Kabelbox met stekkerdoos', 11.95, 14.95, ''], ['LSC Smart Connect solar PTZ buitencamera', 29.95, 39.95, ''], ['Max & More luxe make-upbox', 14.67, 19.99, ''],
       ['Luxe krans', 5.95, 7.95, ''], ['Cascade kerstverlichting', 7.95, 8.95, ''], ['Mentos World Flavours', 2.99, 3.39, '']] },
-  kruidvat:{ name: 'Kruidvat', short: 'KV', color: '#E2001A', re: /kruidvat/i, end: '2026-12-13', start: null,
-    deals: [['Gillette Labs Body trimmer i3', 27.49, 54.99, '50% korting'], ['Elmex en Meridol mondverzorging', 9.98, 19.96, ''], ['Milka Midsize', 1.99, 3.79, ''],
-      ['Bolsius Theelichten', 27.99, 44.94, ''], ["Côte d'Or Chocolade Mini Bouchée Pralines", 16.49, 21.99, '25% korting', '2026-12-06'], ['Tena Pants Protect+ Maxi Incontinentiebroekjes', 17.99, 19.99, '10% korting']] },
-  hema:    { name: 'HEMA', short: 'HE', color: '#E30613', re: /^hema/i, end: '2026-12-07', start: null,
-    deals: [['naaimachine', 47.49, 94.99, '50% korting'], ['Takkie-truien, -nachtmode en -sokken', 4.99, 7.13, '30% korting']] }
+  kruidvat:{ name: 'Kruidvat', short: 'KV', color: '#E2001A', re: /kruidvat/i, end: '2026-12-14', start: null,
+    deals: [['Bolsius Theelichten', 27.99, 44.94, ''], ['Milka Midsize', 1.99, 3.79, ''], ['Elmex en Meridol mondverzorging', 9.98, 19.96, ''],
+      ["Côte d'Or Chocolade Mini Bouchée Pralines", 16.49, 21.99, '25% korting', '2026-12-07'], ['Gillette Labs Body trimmer i3', 27.49, 54.99, '50% KORTING'], ['Tena Pants Protect+ Maxi Incontinentiebroekjes', 17.99, 19.99, '10% korting']] },
+  hema:    { name: 'HEMA', short: 'HE', color: '#E30613', re: /^hema/i, end: '2026-12-06', start: null,
+    deals: [['Takkie-truien, -nachtmode en -sokken', 4.99, 7.13, '30% korting'], ['naaimachine', 47.49, 94.99, '50% korting']] }
 };
 /* DATA:END */
 const OTHER = [[/etos/i, 'Etos', '#00807A'], [/aldi/i, 'Aldi', '#00205B'], [/^plus\b/i, 'Plus', '#E30613'], [/xenos/i, 'Xenos', '#111'], [/primark/i, 'Primark', '#0E9AD7'],

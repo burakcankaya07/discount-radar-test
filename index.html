@@ -134,7 +134,7 @@ header{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 
 <script>
 {
 /* DATA:START — updated daily by a scheduled task. Deal = [name, newPrice, oldPrice, label, optionalEndISO]. */
-const DATA_DATE = '2026-12-03';
+const DATA_DATE = '2026-12-04';
 const TODAY = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 const CHAINS = {
   ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-07', start: '2026-11-30',
@@ -155,7 +155,7 @@ const CHAINS = {
   kruidvat:{ name: 'Kruidvat', short: 'KV', color: '#E2001A', re: /kruidvat/i, end: '2026-12-14', start: null,
     deals: [['Bolsius Theelichten', 27.99, 44.94, ''], ['Milka Midsize', 1.99, 3.79, ''], ['Elmex en Meridol mondverzorging', 9.98, 19.96, ''],
       ["Côte d'Or Chocolade Mini Bouchée Pralines", 16.49, 21.99, '25% korting', '2026-12-07'], ['Gillette Labs Body trimmer i3', 27.49, 54.99, '50% KORTING'], ['Tena Pants Protect+ Maxi Incontinentiebroekjes', 17.99, 19.99, '10% korting']] },
-  hema:    { name: 'HEMA', short: 'HE', color: '#E30613', re: /^hema/i, end: '2026-12-06', start: null,
+  hema:    { name: 'HEMA', short: 'HE', color: '#E30613', re: /^hema/i, end: '2026-12-07', start: null,
     deals: [['Takkie-truien, -nachtmode en -sokken', 4.99, 7.13, '30% korting'], ['naaimachine', 47.49, 94.99, '50% korting']] }
 };
 /* DATA:END */

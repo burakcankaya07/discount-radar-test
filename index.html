@@ -134,15 +134,15 @@ header{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 
 <script>
 {
 /* DATA:START — updated daily by a scheduled task. Deal = [name, newPrice, oldPrice, label, optionalEndISO]. */
-const DATA_DATE = '2026-12-09';
+const DATA_DATE = '2026-12-10';
 const TODAY = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 const CHAINS = {
   ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-13', start: '2026-12-07',
-    deals: [['Alle Hertog', 1.49, 5.99, ''], ['AH Gemengd Gehakt', 2.29, 4.59, '50% korting'], ['Alle Optimel drinkyoghurt literpakken', 0.99, 2.49, ''],
-      ['Alle Coca-Cola of Fanta 8-packs 250 ml', 4.39, 6.89, ''], ['AH Hand- en perssinaasappelen 2 kilo en bloedsinaasappelen 1.3 kilo', 4.49, 6.98, ''], ['AH Scharrelkipfilet 2 stuks en -haasjes 300 gram', 3.99, 5.49, '']] },
+    deals: [['Alle Hertog', 1.49, 5.99, ''], ['AH Gemengd Gehakt', 2.29, 4.59, '50% korting'], ['Alle Appels en Peren op Schaal', 3.99, 6.98, ''],
+      ['AH Excellent Feeststol', 2.99, 4.99, ''], ['AH Hand- en perssinaasappelen 2 kilo en bloedsinaasappelen 1.3 kilo', 4.49, 6.98, ''], ['Alle Optimel drinkyoghurt literpakken', 0.99, 2.49, '']] },
   jumbo:   { name: 'Jumbo', short: 'JU', color: '#E8B500', re: /jumbo/i, end: '2026-12-13', start: '2026-12-09',
     deals: [['Viennetta', 3.75, 7.50, '1+1 GRATIS'], ["Jumbo's Beste Koffie", 7.99, 15.98, '1+1 GRATIS'], ['Alle HAK', 2.19, 4.38, '1+1 GRATIS'],
-      ['Jumbo zalm blokjes, -flakes of -snippers', 5.99, 11.98, '1+1 GRATIS'], ['Alle Dove, Axe, Rexona of Vaseline', 9.79, 19.58, '1+1 GRATIS'], ['Alle Jumbo donuts', 1.72, 3.40, '50% KORTING']] },
+      ['Jumbo zalm blokjes, -flakes of -snippers', 5.99, 11.98, '1+1 GRATIS'], ['Alle Dreft', 2.95, 5.90, '1+1 GRATIS'], ['Alle Knorr wereldgerechten', 3.99, 7.98, '1+1 GRATIS']] },
   lidl:    { name: 'Lidl', short: 'LI', color: '#0050AA', re: /lidl/i, end: '2026-12-13', start: '2026-12-07',
     deals: [['Deluxe Luxe stol', 2.99, 4.99, '-40%'], ['Dr. Oetker Big American', 1.99, 4.69, ''], ['Tefal pannenkoekenpan', 9.99, 25.99, ''],
       ['President Le brie', 1.99, 2.99, '-33%'], ['Crivit Skisokken', 3.99, 5.99, '-33%'], ['Chef Select Stamppot-maaltijd', 2.89, 3.89, '-26%']] },
@@ -152,7 +152,7 @@ const CHAINS = {
   action:  { name: 'Action', short: 'AC', color: '#1D4F9C', re: /^action\b/i, end: '2026-12-15', start: '2026-12-09',
     deals: [['Dekbedovertrekset velvet', 12.99, 14.99, '']] },
   kruidvat:{ name: 'Kruidvat', short: 'KV', color: '#E2001A', re: /kruidvat/i, end: '2026-12-13', start: null,
-    deals: [['Guess Seductive', 14.99, 63.99, ''], ['Elmex en Meridol mondverzorging', 9.98, 19.96, ''], ['Cetaphil', 13.95, 27.90, ''],
+    deals: [['Guess Seductive', 14.99, 63.99, ''], ['Elmex en Meridol mondverzorging', 9.98, 19.96, ''], ['Oral-B elektrische tandenborstel', 29.99, 59.99, '50% KORTING'],
       ['CeraVe', 9.74, 14.99, '35% KORTING'], ['Van Gils', 29.99, 59.98, ''], ['Milka Midsize', 1.99, 3.79, '']] },
   hema:    { name: 'HEMA', short: 'HE', color: '#E30613', re: /^hema/i, end: '2026-12-13', start: null,
     deals: [['Takkie-truien, -nachtmode en -sokken', 4.99, 7.13, '30% korting'], ['naaimachine', 47.49, 94.99, '50% korting'],

@@ -134,26 +134,26 @@ header{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 
 <script>
 {
 /* DATA:START — updated daily by a scheduled task. Deal = [name, newPrice, oldPrice, label, optionalEndISO]. */
-const DATA_DATE = '2026-12-10';
+const DATA_DATE = '2026-12-11';
 const TODAY = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 const CHAINS = {
   ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-13', start: '2026-12-07',
-    deals: [['Alle Hertog', 1.49, 5.99, ''], ['AH Gemengd Gehakt', 2.29, 4.59, '50% korting'], ['Alle Appels en Peren op Schaal', 3.99, 6.98, ''],
-      ['AH Excellent Feeststol', 2.99, 4.99, ''], ['AH Hand- en perssinaasappelen 2 kilo en bloedsinaasappelen 1.3 kilo', 4.49, 6.98, ''], ['Alle Optimel drinkyoghurt literpakken', 0.99, 2.49, '']] },
+    deals: [['Alle Hertog 750-900 ml', 1.49, 5.99, ''], ['AH Gemengd Gehakt', 2.29, 4.59, '50% korting'], ['Alle Appels en Peren op Schaal', 3.99, 6.98, ''],
+      ['Alle Optimel drinkyoghurt literpakken', 0.99, 2.49, ''], ['AH Hand- en perssinaasappelen 2 kilo en bloedsinaasappelen 1.3 kilo', 4.49, 6.98, ''], ['AH Excellent Feeststol', 2.99, 4.99, '']] },
   jumbo:   { name: 'Jumbo', short: 'JU', color: '#E8B500', re: /jumbo/i, end: '2026-12-13', start: '2026-12-09',
-    deals: [['Viennetta', 3.75, 7.50, '1+1 GRATIS'], ["Jumbo's Beste Koffie", 7.99, 15.98, '1+1 GRATIS'], ['Alle HAK', 2.19, 4.38, '1+1 GRATIS'],
-      ['Jumbo zalm blokjes, -flakes of -snippers', 5.99, 11.98, '1+1 GRATIS'], ['Alle Dreft', 2.95, 5.90, '1+1 GRATIS'], ['Alle Knorr wereldgerechten', 3.99, 7.98, '1+1 GRATIS']] },
+    deals: [['Viennetta', 3.75, 7.50, '1+1 GRATIS'], ["Jumbo's Beste Koffie", 7.99, 15.98, '1+1 GRATIS'], ['Raak Zero siroop', 2.75, 5.50, '1+1 GRATIS'],
+      ['Alle HAK', 2.19, 4.38, '1+1 GRATIS'], ['Jumbo zalm blokjes, -flakes of -snippers', 5.99, 11.98, '1+1 GRATIS'], ['Jumbo Goudse kaas plakken', 3.99, 5.58, '2 VOOR 3.99']] },
   lidl:    { name: 'Lidl', short: 'LI', color: '#0050AA', re: /lidl/i, end: '2026-12-13', start: '2026-12-07',
     deals: [['Deluxe Luxe stol', 2.99, 4.99, '-40%'], ['Dr. Oetker Big American', 1.99, 4.69, ''], ['Tefal pannenkoekenpan', 9.99, 25.99, ''],
-      ['President Le brie', 1.99, 2.99, '-33%'], ['Crivit Skisokken', 3.99, 5.99, '-33%'], ['Chef Select Stamppot-maaltijd', 2.89, 3.89, '-26%']] },
+      ['Maggi Sauzen of ovenschotel', 0.49, 0.79, ''], ['Silvercrest Gourmetstel', 19.99, 23.99, '-17%'], ['Crivit Ski-jas Classic', 24.99, 29.99, '-17%']] },
   dirk:    { name: 'Dirk', short: 'DI', color: '#D7182A', re: /dirk/i, end: '2026-12-15', start: '2026-12-09',
-    deals: [['Mora loaded fries topping', 0.99, 2.59, '61% korting'], ['Alpina ovenschaal', 0.99, 2.99, ''], ['Supertrash fleece loungepak', 9.99, 17.99, ''],
-      ['Alpina convectiekachel', 16.99, 29.99, ''], ['Tristar elektrische hapjespan PZ-2963', 14.99, 24.99, ''], ['Kerstboomje', 7.99, 14.99, '']] },
+    deals: [['Supertrash fleece loungepak', 9.99, 17.99, ''], ['Supertrash pantoffels', 6.99, 12.99, ''], ['Mora loaded fries topping', 0.99, 2.59, '61% korting'],
+      ['Alpina ovenschaal', 0.99, 2.99, ''], ['Baking Tray Liner', 0.99, 1.99, ''], ['Led kaars', 0.89, 1.99, '']] },
   action:  { name: 'Action', short: 'AC', color: '#1D4F9C', re: /^action\b/i, end: '2026-12-15', start: '2026-12-09',
     deals: [['Dekbedovertrekset velvet', 12.99, 14.99, '']] },
   kruidvat:{ name: 'Kruidvat', short: 'KV', color: '#E2001A', re: /kruidvat/i, end: '2026-12-13', start: null,
-    deals: [['Guess Seductive', 14.99, 63.99, ''], ['Elmex en Meridol mondverzorging', 9.98, 19.96, ''], ['Oral-B elektrische tandenborstel', 29.99, 59.99, '50% KORTING'],
-      ['CeraVe', 9.74, 14.99, '35% KORTING'], ['Van Gils', 29.99, 59.98, ''], ['Milka Midsize', 1.99, 3.79, '']] },
+    deals: [['Zalando cadeaukaart', 75.00, 100.00, '25% korting'], ['CeraVe', 9.74, 14.99, '35% korting'], ['Elmex en Meridol mondverzorging', 9.98, 19.96, ''],
+      ['Bolsius Theelichten', 27.99, 44.94, ''], ['Milka Midsize', 1.99, 3.79, ''], ['Oral-B elektrische tandenborstel', 29.99, 59.99, '50% korting']] },
   hema:    { name: 'HEMA', short: 'HE', color: '#E30613', re: /^hema/i, end: '2026-12-13', start: null,
     deals: [['Takkie-truien, -nachtmode en -sokken', 4.99, 7.13, '30% korting'], ['naaimachine', 47.49, 94.99, '50% korting'],
       ['braadpan lyon', 48.99, 69.99, '30% korting'], ['100100 aankleedknuffel Takkie of Siepie', 5.99, 9.99, '']] }

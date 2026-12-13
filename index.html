@@ -134,7 +134,7 @@ header{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 
 <script>
 {
 /* DATA:START — updated daily by a scheduled task. Deal = [name, newPrice, oldPrice, label, optionalEndISO]. */
-const DATA_DATE = '2026-12-11';
+const DATA_DATE = '2026-12-13';
 const TODAY = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 const CHAINS = {
   ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-13', start: '2026-12-07',
@@ -147,8 +147,8 @@ const CHAINS = {
     deals: [['Deluxe Luxe stol', 2.99, 4.99, '-40%'], ['Dr. Oetker Big American', 1.99, 4.69, ''], ['Tefal pannenkoekenpan', 9.99, 25.99, ''],
       ['Maggi Sauzen of ovenschotel', 0.49, 0.79, ''], ['Silvercrest Gourmetstel', 19.99, 23.99, '-17%'], ['Crivit Ski-jas Classic', 24.99, 29.99, '-17%']] },
   dirk:    { name: 'Dirk', short: 'DI', color: '#D7182A', re: /dirk/i, end: '2026-12-15', start: '2026-12-09',
-    deals: [['Supertrash fleece loungepak', 9.99, 17.99, ''], ['Supertrash pantoffels', 6.99, 12.99, ''], ['Mora loaded fries topping', 0.99, 2.59, '61% korting'],
-      ['Alpina ovenschaal', 0.99, 2.99, ''], ['Baking Tray Liner', 0.99, 1.99, ''], ['Led kaars', 0.89, 1.99, '']] },
+    deals: [['Supertrash fleece loungepak', 9.99, 17.99, ''], ['Alpina ovenschaal', 0.99, 2.99, ''], ['Supertrash pantoffels', 6.99, 12.99, ''],
+      ['Led kaars', 0.89, 1.99, ''], ['Komkommer', 0.59, 0.98, ''], ['Baking Tray Liner', 0.99, 1.99, '']] },
   action:  { name: 'Action', short: 'AC', color: '#1D4F9C', re: /^action\b/i, end: '2026-12-15', start: '2026-12-09',
     deals: [['Dekbedovertrekset velvet', 12.99, 14.99, '']] },
   kruidvat:{ name: 'Kruidvat', short: 'KV', color: '#E2001A', re: /kruidvat/i, end: '2026-12-13', start: null,

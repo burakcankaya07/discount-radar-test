@@ -134,7 +134,7 @@ header{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 
 <script>
 {
 /* DATA:START — updated daily by a scheduled task. Deal = [name, newPrice, oldPrice, label, optionalEndISO]. */
-const DATA_DATE = '2026-12-16';
+const DATA_DATE = '2026-12-17';
 const TODAY = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 const CHAINS = {
   ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-20', start: '2026-12-14',
@@ -142,21 +142,22 @@ const CHAINS = {
       ['AH Biologisch flespompoen', 1.04, 2.09, '30% korting'], ['AH Excellent gevulde kransjes Pak 200 gram', 6.00, 6.58, '']] },
   jumbo:   { name: 'Jumbo', short: 'JU', color: '#E8B500', re: /jumbo/i, end: '2026-12-20', start: null,
     deals: [['Alle Robijn', 18.99, 56.97, '1+2 gratis'], ['Hertog Jan 0.0% Alcoholvrij Bier - Krat - 24 x 300ML', 10.49, 20.99, '50% korting'], ['Biefstuk', 9.99, 19.98, '1+1 GRATIS'],
-      ['Alle La Place koffiebonen of Nespresso cups', 19.99, 39.98, '1+1 GRATIS'], ['Spruiten', 0.79, 1.49, '-47%'], ['Pastei kip, tomaat-paprika of 4 kazen', 5.99, 8.99, '2+1 gratis', '2026-12-31']] },
+      ['Alle La Place koffiebonen of Nespresso cups', 19.99, 39.98, '1+1 GRATIS'], ['Roerbakgarnalen', 8.99, 17.98, '1+1 GRATIS'], ['Alle Dreft vaatwastabletten', 58.98, 147.45, '2+3 GRATIS']] },
   lidl:    { name: 'Lidl', short: 'LI', color: '#0050AA', re: /lidl/i, end: '2026-12-20', start: '2026-12-14',
     deals: [['Hertog IJs', 1.99, 4.39, '-55%'], ['Coca-Cola', 1.69, 3.29, ''], ['Calvé Pindakaas', 1.99, 3.99, ''],
-      ['Hero Aardbeien ZERO', 1.79, 2.99, '-40%'], ['Silvercrest Geëmailleerde gietijzeren braadpan', 14.99, 19.99, '-25%'], ['J.D. Gross Pure chocolade', 1.79, 2.49, '-28%']] },
+      ['Ferrero Rocher', 3.69, 7.99, ''], ['Mango', 0.99, 1.79, '-45%'], ['Silvercrest Geëmailleerde gietijzeren braadpan', 14.99, 19.99, '-25%']] },
   dirk:    { name: 'Dirk', short: 'DI', color: '#D7182A', re: /dirk/i, end: '2026-12-22', start: '2026-12-16',
     deals: [['Hertog ijs', 1.39, 5.89, ''], ['Beemster kaasplakken 48+', 1.69, 3.60, '53% KORTING'], ['Remia satésaus kant & klaar', 0.89, 2.17, '59% KORTING'],
-      ['Eternum bestekset Montero', 9.99, 19.99, ''], ['Chenille damesvest', 12.99, 24.99, ''], ['Inklapbare tafel', 29.99, 59.99, '']] },
-  action:  { name: 'Action', short: 'AC', color: '#1D4F9C', re: /^action\b/i, end: '2026-12-15', start: '2026-12-09',
-    deals: [['Dekbedovertrekset velvet', 12.99, 14.99, '']] },
+      ['Kwekkeboom oven & airfryer snacks', 1.99, 5.10, '61% KORTING'], ['Danio kwark', 1.29, 2.74, '53% KORTING'], ['Philadelphia zuivelspread', 1.49, 2.98, '50% KORTING']] },
+  action:  { name: 'Action', short: 'AC', color: '#1D4F9C', re: /^action\b/i, end: '2026-12-22', start: '2026-12-16',
+    deals: [['Speelgoed gereedschapsset', 5.95, 8.95, ''], ['Geborduurde tafelloper', 1.99, 2.95, ''], ['Maak je eigen koekhuisje', 5.99, 7.49, ''],
+      ['Vloerkleed van imitatiebont', 6.95, 7.95, ''], ['Capace dames parfum', 2.69, 2.99, ''], ['MAOAM Kracher Rainbow Edition', 1.49, 1.69, '']] },
   kruidvat:{ name: 'Kruidvat', short: 'KV', color: '#E2001A', re: /kruidvat/i, end: '2026-12-27', start: null,
-    deals: [['Oral-B elektrische tandenborstel iO3 Leopard Edition', 59.45, 144.99, ''], ["Tony's Chocolonely", 2.99, 4.59, ''], ['Philips OneBlade Intimate', 39.99, 79.98, ''],
-      ['Lenor wasverzachter Fresh Air en geurbooster en Febreze textielspray', 10.00, 24.57, '3 VOOR 10.00'], ['Head & Shoulders', 13.98, 27.96, '2+2 GRATIS'], ['Zenner Quinty Mirjam', 1.99, 3.99, '50% KORTING']] },
+    deals: [['Oral-B elektrische tandenborstel iO3 Leopard Edition', 59.45, 144.99, ''], ['Philips OneBlade Intimate', 39.99, 79.98, ''], ["Tony's Chocolonely", 2.99, 4.59, ''],
+      ['Gillette en Gillette Venus scheermesjes', 29.95, 59.90, ''], ['Head & Shoulders', 13.98, 27.96, '2+2 GRATIS'], ['Lenor wasverzachter Fresh Air en geurbooster en Febreze textielspray', 10.00, 24.57, '3 VOOR 10.00']] },
   hema:    { name: 'HEMA', short: 'HE', color: '#E30613', re: /^hema/i, end: '2026-12-20', start: null,
     deals: [['HEMA 12-pak lange huishoudkaarsen', 9.99, 14.98, ''], ['alle chocobombs', 5.49, 6.38, '2 voor 5.49'], ['SnowWorld', 27.95, 46.58, '40% korting'],
-      ['HEMA theelichten 6 branduren', 4.99, 6.99, ''], ['alle navuloogschaduw', 4.49, 7.18, '']] }
+      ['HEMA theelichten 6 branduren', 4.99, 6.99, '']] }
 };
 /* DATA:END */
 const OTHER = [[/etos/i, 'Etos', '#00807A'], [/aldi/i, 'Aldi', '#00205B'], [/^plus\b/i, 'Plus', '#E30613'], [/xenos/i, 'Xenos', '#111'], [/primark/i, 'Primark', '#0E9AD7'],

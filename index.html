@@ -134,18 +134,18 @@ header{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 
 <script>
 {
 /* DATA:START — updated daily by a scheduled task. Deal = [name, newPrice, oldPrice, label, optionalEndISO]. */
-const DATA_DATE = '2026-12-18';
+const DATA_DATE = '2026-12-20';
 const TODAY = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 const CHAINS = {
   ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-20', start: '2026-12-14',
     deals: [['AH Excellent gerookte zalm 300 gram', 5.99, 11.98, '50% korting'], ['Alle AH Excellent Greenfields carpaccio', 2.99, 4.19, ''], ['AH Excellent feeststol 500 gram', 1.99, 3.79, ''],
       ['AH Biologisch flespompoen', 1.04, 2.09, '30% korting'], ['AH Excellent gevulde kransjes Pak 200 gram', 6.00, 6.58, '']] },
   jumbo:   { name: 'Jumbo', short: 'JU', color: '#E8B500', re: /jumbo/i, end: '2026-12-20', start: null,
-    deals: [['Alle Robijn', 18.99, 56.97, '1+2 gratis'], ['Hertog Jan 0.0% Alcoholvrij Bier - Krat - 24 x 300ML', 10.49, 20.99, '50% korting'], ['Biefstuk', 9.99, 19.98, '1+1 GRATIS'],
-      ['Alle La Place koffiebonen of Nespresso cups', 19.99, 39.98, '1+1 GRATIS'], ['Roerbakgarnalen', 8.99, 17.98, '1+1 GRATIS'], ['Alle Hertog', 4.89, 9.78, '1+1 GRATIS']] },
+    deals: [['Alle Robijn', 18.99, 56.97, '1+2 gratis'], ['Roerbakgarnalen', 8.99, 17.98, '1+1 GRATIS'], ['Alle La Place koffiebonen of Nespresso cups', 19.99, 39.98, '1+1 GRATIS'],
+      ['Alle Hertog', 4.89, 9.78, '1+1 GRATIS'], ['Biefstuk', 9.99, 19.98, '1+1 GRATIS'], ['Alle Den Eelder', 1.79, 3.58, '1+1 GRATIS']] },
   lidl:    { name: 'Lidl', short: 'LI', color: '#0050AA', re: /lidl/i, end: '2026-12-20', start: '2026-12-14',
-    deals: [['Hertog IJs', 1.99, 4.39, '-55%'], ['Coca-Cola', 1.69, 3.29, ''], ['Hero Tova dessertsaus', 1.49, 2.59, ''],
-      ['J.D. Gross Pure chocolade', 1.79, 2.49, '-28%'], ['Christkindl Glühwein', 2.02, 2.69, '-25%'], ['Silvercrest Geëmailleerde gietijzeren braadpan', 14.99, 19.99, '-25%']] },
+    deals: [['Coca-Cola', 1.69, 3.29, ''], ['Hertog IJs', 1.99, 4.39, '-55%'], ['Hero Tova dessertsaus', 1.49, 2.59, ''],
+      ['Medjoul dadels', 6.49, 7.98, ''], ['Snoep-tomaten', 1.69, 2.75, '-39%'], ['Christkindl Glühwein', 2.02, 2.69, '-25%']] },
   dirk:    { name: 'Dirk', short: 'DI', color: '#D7182A', re: /dirk/i, end: '2026-12-22', start: '2026-12-16',
     deals: [['Hertog ijs', 1.39, 5.89, ''], ['Beemster kaasplakken 48+', 1.69, 3.60, '53% KORTING'], ['Remia satésaus kant & klaar', 0.89, 2.17, '59% KORTING'],
       ['Kwekkeboom oven & airfryer snacks', 1.99, 5.10, '61% KORTING'], ['Danio kwark', 1.29, 2.74, '53% KORTING'], ['Coolbest Fruitdrink', 0.79, 2.39, '']] },

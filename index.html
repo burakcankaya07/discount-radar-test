@@ -134,21 +134,21 @@ header{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 
 <script>
 {
 /* DATA:START — updated daily by a scheduled task. Deal = [name, newPrice, oldPrice, label, optionalEndISO]. */
-const DATA_DATE = '2026-12-20';
+const DATA_DATE = '2026-12-21';
 const TODAY = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 const CHAINS = {
-  ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-20', start: '2026-12-14',
-    deals: [['AH Excellent gerookte zalm 300 gram', 5.99, 11.98, '50% korting'], ['Alle AH Excellent Greenfields carpaccio', 2.99, 4.19, ''], ['AH Excellent feeststol 500 gram', 1.99, 3.79, ''],
-      ['AH Biologisch flespompoen', 1.04, 2.09, '30% korting'], ['AH Excellent gevulde kransjes Pak 200 gram', 6.00, 6.58, '']] },
+  ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-27', start: '2026-12-21',
+    deals: [["Alle AH Excellent gourmet-mini's", 0.99, 1.98, '1+1 gratis'], ['AH Excellent ribeye', 8.99, 17.99, '50% korting'], ['AH Excellent biefstuk 2 stuks', 5.99, 11.99, ''],
+      ['AH Konijnenbout', 10.34, 13.79, '25% korting'], ['Hertog Jan Natuurzuiver bier 6-pack', 5.69, 7.59, '25% korting'], ['AH Excellent rundvlees*', 1.74, 3.48, '50% korting']] },
   jumbo:   { name: 'Jumbo', short: 'JU', color: '#E8B500', re: /jumbo/i, end: '2026-12-20', start: null,
     deals: [['Alle Robijn', 18.99, 56.97, '1+2 gratis'], ['Roerbakgarnalen', 8.99, 17.98, '1+1 GRATIS'], ['Alle La Place koffiebonen of Nespresso cups', 19.99, 39.98, '1+1 GRATIS'],
       ['Alle Hertog', 4.89, 9.78, '1+1 GRATIS'], ['Biefstuk', 9.99, 19.98, '1+1 GRATIS'], ['Alle Den Eelder', 1.79, 3.58, '1+1 GRATIS']] },
   lidl:    { name: 'Lidl', short: 'LI', color: '#0050AA', re: /lidl/i, end: '2026-12-20', start: '2026-12-14',
     deals: [['Coca-Cola', 1.69, 3.29, ''], ['Hertog IJs', 1.99, 4.39, '-55%'], ['Hero Tova dessertsaus', 1.49, 2.59, ''],
       ['Medjoul dadels', 6.49, 7.98, ''], ['Snoep-tomaten', 1.69, 2.75, '-39%'], ['Christkindl Glühwein', 2.02, 2.69, '-25%']] },
-  dirk:    { name: 'Dirk', short: 'DI', color: '#D7182A', re: /dirk/i, end: '2026-12-22', start: '2026-12-16',
-    deals: [['Hertog ijs', 1.39, 5.89, ''], ['Beemster kaasplakken 48+', 1.69, 3.60, '53% KORTING'], ['Remia satésaus kant & klaar', 0.89, 2.17, '59% KORTING'],
-      ['Kwekkeboom oven & airfryer snacks', 1.99, 5.10, '61% KORTING'], ['Danio kwark', 1.29, 2.74, '53% KORTING'], ['Coolbest Fruitdrink', 0.79, 2.39, '']] },
+  dirk:    { name: 'Dirk', short: 'DI', color: '#D7182A', re: /dirk/i, end: '2026-12-26', start: null,
+    deals: [['Remia tafelsaus', 0.99, 2.15, '54% KORTING'], ['Hertog Jan 0.0', 8.99, 19.99, '55% KORTING'], ['Heineken 0.0', 8.99, 18.79, '52% KORTING'],
+      ['Magnum handijs', 2.99, 6.65, ''], ['Lenor wasverzachter', 3.99, 10.99, ''], ['Vanish Oxi action vlekverwijderaar white', 3.99, 7.99, '']] },
   action:  { name: 'Action', short: 'AC', color: '#1D4F9C', re: /^action\b/i, end: '2026-12-22', start: '2026-12-16',
     deals: [['Speelgoed gereedschapsset', 5.95, 8.95, ''], ['Geborduurde tafelloper', 1.99, 2.95, ''], ['Maak je eigen koekhuisje', 5.99, 7.49, ''],
       ['Vloerkleed van imitatiebont', 6.95, 7.95, ''], ['Capace dames parfum', 2.69, 2.99, ''], ['MAOAM Kracher Rainbow Edition', 1.49, 1.69, '']] },

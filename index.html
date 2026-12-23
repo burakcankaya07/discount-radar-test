@@ -134,30 +134,29 @@ header{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 
 <script>
 {
 /* DATA:START — updated daily by a scheduled task. Deal = [name, newPrice, oldPrice, label, optionalEndISO]. */
-const DATA_DATE = '2026-12-22';
+const DATA_DATE = '2026-12-23';
 const TODAY = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 const CHAINS = {
   ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-27', start: '2026-12-21',
     deals: [["Alle AH Excellent gourmet-mini's", 0.99, 1.98, '1+1 gratis'], ['AH Excellent ribeye', 8.99, 17.99, '50% korting'], ['Alle coca-cola', 5.99, 9.96, '51% korting'],
-      ['AH Excellent biefstuk 2 stuks', 5.99, 11.99, ''], ['AH Excellent rundvlees*', 1.74, 3.48, '50% korting'], ['Hertog Jan Natuurzuiver bier 6-pack', 5.69, 7.59, '25% korting']] },
+      ['AH Excellent biefstuk 2 stuks', 5.99, 11.99, ''], ['AH Excellent rundvlees*', 1.74, 3.48, '50% korting'], ['AH Excellent wagyu-gehakt', 3.49, 6.99, '50% korting']] },
   jumbo:   { name: 'Jumbo', short: 'JU', color: '#E8B500', re: /jumbo/i, end: '2026-12-27', start: null,
-    deals: [['Alle Jumbo carpaccio', 4.19, 8.38, '1+1 GRATIS'], ['Jumbo gerookte zalm', 4.59, 9.18, '1+1 GRATIS'], ['Calvé sauzen', 2.75, 5.50, '1+1 GRATIS'],
-      ['Jumbo serrano ham of Schwarzwälder Schinken', 2.50, 5.00, '1+1 GRATIS'], ['Coca-Cola of Fanta', 6.87, 11.45, '3+2 GRATIS'], ['Hollandse garnalen', 6.99, 13.98, '1+1 GRATIS']] },
+    deals: [['Alle Jumbo carpaccio', 4.19, 8.38, '1+1 GRATIS'], ["Jumbo's van Jumbo versgeperste sappen", 3.95, 7.90, '1+1 GRATIS'], ['Calvé sauzen', 2.75, 5.50, '1+1 GRATIS'],
+      ['Coca-Cola of Fanta', 6.87, 11.45, '3+2 GRATIS'], ['Jumbo gerookte zalm', 4.59, 9.18, '1+1 GRATIS'], ['Alle Douwe Egberts', 14.39, 19.18, '2e halve prijs']] },
   lidl:    { name: 'Lidl', short: 'LI', color: '#0050AA', re: /lidl/i, end: '2026-12-27', start: '2026-12-21',
-    deals: [['Philips Volautomatische koffiemachine Latte Go EP2230/10', 329.00, 549.99, ''], ['Appelsientje Fruitdrink', 0.89, 2.19, ''], ['Zespri Kiwi gold of kiwi groen', 0.49, 0.79, '-38%'],
-      ['Douwe Egberts Koffiebonen', 6.99, 9.99, ''], ["Zwagerman/ Deluxe Alle verse carpaccio's", 2.89, 3.70, '-22%'], ['Parkside Boorhamer 1.050 W', 44.99, 59.99, '-25%']] },
+    deals: [['Philips Volautomatische koffiemachine Latte Go EP2230/10', 329.00, 549.99, ''], ['Appelsientje Fruitdrink', 0.89, 2.19, ''], ['Passievrucht, granaatappel of physalis bessen', 0.99, 1.59, '-38%'],
+      ['Zespri Kiwi gold of kiwi groen', 0.49, 0.79, '-38%'], ['Deluxe Mini-ijsdessert', 0.69, 0.99, '-30%'], ['Parkside Boorhamer 1.050 W', 44.99, 59.99, '-25%']] },
   dirk:    { name: 'Dirk', short: 'DI', color: '#D7182A', re: /dirk/i, end: '2026-12-26', start: null,
-    deals: [['Hertog Jan 0.0', 8.99, 19.99, '55% KORTING'], ['Heineken 0.0', 8.99, 18.79, '52% KORTING'], ['Remia tafelsaus', 0.99, 2.15, '54% KORTING'],
-      ['Lenor wasverzachter', 3.99, 10.99, ''], ['Magnum handijs', 2.99, 6.65, ''], ['Heineken Pilsener krat', 14.21, 18.95, '']] },
+    deals: [['Denver Full HD beamer PR-2720', 29.99, 49.95, ''], ['Pantoffels', 6.99, 14.99, ''], ['Thunder Clouds', 2.99, 5.99, ''],
+      ['Vanish Oxi action vlekverwijderaar white', 3.99, 7.99, ''], ['Remia tafelsaus', 0.99, 2.15, '54% KORTING'], ['Hollandse garnalen', 3.49, 6.49, '']] },
   action:  { name: 'Action', short: 'AC', color: '#1D4F9C', re: /^action\b/i, end: '2026-12-22', start: '2026-12-16',
     deals: [['Speelgoed gereedschapsset', 5.95, 8.95, ''], ['Geborduurde tafelloper', 1.99, 2.95, ''], ['Maak je eigen koekhuisje', 5.99, 7.49, ''],
       ['Vloerkleed van imitatiebont', 6.95, 7.95, ''], ['Capace dames parfum', 2.69, 2.99, ''], ['MAOAM Kracher Rainbow Edition', 1.49, 1.69, '']] },
   kruidvat:{ name: 'Kruidvat', short: 'KV', color: '#E2001A', re: /kruidvat/i, end: '2026-12-27', start: null,
-    deals: [['Oral-B elektrische tandenborstel iO3 Leopard Edition', 59.45, 144.99, ''], ['Zwitsal babyverzorging', 18.46, 46.14, '60% KORTING'], ['Philips OneBlade Intimate', 39.99, 79.98, ''],
-      ['Head & Shoulders', 13.98, 27.96, '2+2 GRATIS'], ['Comfy slaapbank', 599.00, 999.00, ''], ["Tony's Chocolonely", 2.99, 4.59, '']] },
-  hema:    { name: 'HEMA', short: 'HE', color: '#E30613', re: /^hema/i, end: '2026-12-20', start: null,
-    deals: [['HEMA 12-pak lange huishoudkaarsen', 9.99, 14.98, ''], ['alle chocobombs', 5.49, 6.38, '2 voor 5.49'], ['SnowWorld', 27.95, 46.58, '40% korting'],
-      ['HEMA theelichten 6 branduren', 4.99, 6.99, '']] }
+    deals: [['Oral-B elektrische tandenborstel iO3 Leopard Edition', 59.45, 144.99, ''], ['Philips OneBlade Intimate', 39.99, 79.98, ''], ["Tony's Chocolonely", 2.99, 4.59, ''],
+      ['Head & Shoulders', 13.98, 27.96, '2+2 GRATIS'], ['Nutrilon opvolg- en peutermelk standaard', 28.00, 38.98, '2 VOOR 28.00'], ['Blistex Daily Conditioning Lip Balm', 3.79, 7.58, '']] },
+  hema:    { name: 'HEMA', short: 'HE', color: '#E30613', re: /^hema/i, end: '2026-12-27', start: null,
+    deals: [['huishoudkaarsen', 9.99, 14.98, ''], ['alle navuloogschaduw', 4.49, 7.18, '']] }
 };
 /* DATA:END */
 const OTHER = [[/etos/i, 'Etos', '#00807A'], [/aldi/i, 'Aldi', '#00205B'], [/^plus\b/i, 'Plus', '#E30613'], [/xenos/i, 'Xenos', '#111'], [/primark/i, 'Primark', '#0E9AD7'],

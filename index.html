@@ -134,7 +134,7 @@ header{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 
 <script>
 {
 /* DATA:START — updated daily by a scheduled task. Deal = [name, newPrice, oldPrice, label, optionalEndISO]. */
-const DATA_DATE = '2026-12-26';
+const DATA_DATE = '2026-12-28';
 const TODAY = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 const CHAINS = {
   ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-27', start: '2026-12-21',
@@ -146,9 +146,9 @@ const CHAINS = {
   lidl:    { name: 'Lidl', short: 'LI', color: '#0050AA', re: /lidl/i, end: '2026-12-27', start: '2026-12-21',
     deals: [['Philips Volautomatische koffiemachine Latte Go EP2230/10', 329.00, 549.99, ''], ['Galbani Mascarpone', 1.79, 3.59, ''], ['Appelsientje Fruitdrink', 0.89, 2.19, ''],
       ['Ocean Sea Hollandse garnalen', 4.49, 6.49, '-31%'], ['Zespri Kiwi gold of kiwi groen', 0.49, 0.79, '-38%'], ['Douwe Egberts Koffiebonen', 6.99, 9.99, '']] },
-  dirk:    { name: 'Dirk', short: 'DI', color: '#D7182A', re: /dirk/i, end: '2026-12-26', start: null,
-    deals: [['Denver Full HD beamer PR-2720', 29.99, 49.95, ''], ['Hollandse garnalen', 3.49, 6.49, ''], ['Silvergear voetenwarmer', 9.99, 17.99, ''],
-      ['Pantoffels', 6.99, 14.99, ''], ['Porseleinen schaaltje', 4.99, 9.99, ''], ['Siervuurwerkpakket Crazy Pyro box', 9.99, 19.99, '']] },
+  dirk:    { name: 'Dirk', short: 'DI', color: '#D7182A', re: /dirk/i, end: '2027-01-01', start: null,
+    deals: [['Grundig powerbank', 9.99, 23.95, ''], ['Wagner Piccolinis', 1.69, 3.52, '52% KORTING'], ['Haribo Fizz of Maoam', 0.99, 2.15, '54% KORTING'],
+      ['Grolsch', 13.99, 18.65, '25% KORTING'], ['Heineken Pilsener krat', 14.21, 18.95, ''], ['Mora oven & airfryer mini\'s', 1.99, 4.75, '']] },
   action:  { name: 'Action', short: 'AC', color: '#1D4F9C', re: /^action\b/i, end: '2026-12-22', start: '2026-12-16',
     deals: [['Speelgoed gereedschapsset', 5.95, 8.95, ''], ['Geborduurde tafelloper', 1.99, 2.95, ''], ['Maak je eigen koekhuisje', 5.99, 7.49, ''],
       ['Vloerkleed van imitatiebont', 6.95, 7.95, ''], ['Capace dames parfum', 2.69, 2.99, ''], ['MAOAM Kracher Rainbow Edition', 1.49, 1.69, '']] },

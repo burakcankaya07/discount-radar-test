@@ -134,21 +134,21 @@ header{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 
 <script>
 {
 /* DATA:START — updated daily by a scheduled task. Deal = [name, newPrice, oldPrice, label, optionalEndISO]. */
-const DATA_DATE = '2026-12-28';
+const DATA_DATE = '2026-12-29';
 const TODAY = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 const CHAINS = {
-  ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-27', start: '2026-12-21',
-    deals: [['AH Excellent ribeye', 8.99, 17.99, '50% korting'], ['AH Excellent wagyu-gehakt', 3.49, 6.99, '50% korting'], ['Alle coca-cola 1.5 literflessen', 5.99, 9.96, '51% korting'],
-      ['AH Excellent biefstuk 2 stuks', 5.99, 11.99, ''], ['AH Excellent rundvlees*', 1.74, 3.48, '50% korting'], ['Alle AH Excellent Greenfields carpaccio', 3.49, 4.19, '']] },
-  jumbo:   { name: 'Jumbo', short: 'JU', color: '#E8B500', re: /jumbo/i, end: '2026-12-27', start: null,
-    deals: [['Alle Jumbo carpaccio', 4.19, 8.38, '1+1 GRATIS'], ["Jumbo's van Jumbo versgeperste sappen", 3.95, 7.90, '1+1 GRATIS'], ['Calvé sauzen', 2.75, 5.50, '1+1 GRATIS'],
-      ['Jumbo gerookte zalm', 4.59, 9.18, '1+1 GRATIS'], ['Chocomel of Fristi', 3.49, 5.98, '2 VOOR 3.49'], ['Heineken', 4.99, 6.65, '25% KORTING']] },
-  lidl:    { name: 'Lidl', short: 'LI', color: '#0050AA', re: /lidl/i, end: '2026-12-27', start: '2026-12-21',
-    deals: [['Philips Volautomatische koffiemachine Latte Go EP2230/10', 329.00, 549.99, ''], ['Galbani Mascarpone', 1.79, 3.59, ''], ['Appelsientje Fruitdrink', 0.89, 2.19, ''],
-      ['Ocean Sea Hollandse garnalen', 4.49, 6.49, '-31%'], ['Zespri Kiwi gold of kiwi groen', 0.49, 0.79, '-38%'], ['Douwe Egberts Koffiebonen', 6.99, 9.99, '']] },
+  ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-31', start: '2026-12-28',
+    deals: [['Alle Danio 450 gram', 2.99, 5.98, '1+1 gratis'], ['Unox kip-rookworst 100 gram', 1.09, 2.18, '50% korting'], ["Tony's Chocolonly melk crunchy-popcornsmaak", 2.34, 4.68, '50% korting'],
+      ['Van Wijngaarden Zaanse citroen-mayonaise 325 ml', 1.49, 2.98, '50% korting'], ['Alle AH Borrelhapjes t/m 210 gram van de versafdeling*', 5.99, 11.97, ''], ['AH Excellent Oliebollen Gevuld en Natuur en de Bakkerij', 2.99, 5.50, '']] },
+  jumbo:   { name: 'Jumbo', short: 'JU', color: '#E8B500', re: /jumbo/i, end: '2027-01-03', start: null,
+    deals: [["Ben & Jerry's", 7.89, 15.78, '1+1 GRATIS'], ['A-merk koffiecapsules voor Nespresso apparaat', 6.19, 12.38, '1+1 GRATIS'], ['Melitta Cafébar filterkoffie of bonen', 2.50, 4.99, '50% KORTING'],
+      ['Heinz basis tomatenproducten', 0.99, 2.29, ''], ['Sun, Cif of Glorix zonder bleek', 12.99, 25.98, '1+1 GRATIS'], ['Unox soep', 6.98, 10.47, '2+1 GRATIS']] },
+  lidl:    { name: 'Lidl', short: 'LI', color: '#0050AA', re: /lidl/i, end: '2027-01-03', start: '2026-12-28',
+    deals: [['Mora Oven & Airfryer snacks', 1.99, 4.69, ''], ['Coca-Cola of Fanta regular en zero', 6.49, 9.45, ''], ['Livarno Chenille badmat', 2.99, 4.99, '-40%'],
+      ['Douwe Egberts Koffiecups', 3.99, 5.99, '-33%'], ['Unox Knaks', 1.89, 2.59, '-27%'], ['Pitloze witte druiven', 1.79, 2.39, '-25%']] },
   dirk:    { name: 'Dirk', short: 'DI', color: '#D7182A', re: /dirk/i, end: '2027-01-01', start: null,
-    deals: [['Grundig powerbank', 9.99, 23.95, ''], ['Wagner Piccolinis', 1.69, 3.52, '52% KORTING'], ['Haribo Fizz of Maoam', 0.99, 2.15, '54% KORTING'],
-      ['Grolsch', 13.99, 18.65, '25% KORTING'], ['Heineken Pilsener krat', 14.21, 18.95, ''], ['Mora oven & airfryer mini\'s', 1.99, 4.75, '']] },
+    deals: [['Scotch & Soda witte T-shirts', 12.99, 39.99, ''], ['Knorr Cup a Soup', 0.79, 2.05, ''], ['Schauma shampoo of conditioner', 1.99, 4.29, ''],
+      ['Pantoffels', 4.99, 9.99, ''], ["Mora oven & airfryer mini's", 1.99, 4.75, ''], ['Koopmans Mix voor oliebollen', 0.89, 1.49, '']] },
   action:  { name: 'Action', short: 'AC', color: '#1D4F9C', re: /^action\b/i, end: '2026-12-22', start: '2026-12-16',
     deals: [['Speelgoed gereedschapsset', 5.95, 8.95, ''], ['Geborduurde tafelloper', 1.99, 2.95, ''], ['Maak je eigen koekhuisje', 5.99, 7.49, ''],
       ['Vloerkleed van imitatiebont', 6.95, 7.95, ''], ['Capace dames parfum', 2.69, 2.99, ''], ['MAOAM Kracher Rainbow Edition', 1.49, 1.69, '']] },

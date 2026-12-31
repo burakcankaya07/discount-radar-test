@@ -134,27 +134,27 @@ header{background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 
 <script>
 {
 /* DATA:START — updated daily by a scheduled task. Deal = [name, newPrice, oldPrice, label, optionalEndISO]. */
-const DATA_DATE = '2026-12-30';
+const DATA_DATE = '2026-12-31';
 const TODAY = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
 const CHAINS = {
   ah:      { name: 'Albert Heijn', short: 'AH', color: '#00A0E2', re: /albert ?heijn|^ah( |$)|ah to go/i, end: '2026-12-31', start: '2026-12-28',
-    deals: [['Alle Danio 450 gram', 2.99, 5.98, '1+1 gratis'], ["Tony's Chocolonly melk crunchy-popcornsmaak", 2.34, 4.68, '50% korting'], ['Iglo Chicken Shop chickenburger Diepvries', 1.99, 3.98, '50% korting'],
-      ['Royal Club tonic classic 0% suiker literfles', 0.99, 2.49, '60% korting'], ['Alle Coca-Cola en Fanta literflessen', 2.99, 4.58, ''], ['Alle AH Borrelhapjes t/m 210 gram van de versafdeling*', 5.99, 11.97, '']] },
+    deals: [['Alle Danio 450 gram', 2.99, 5.98, '1+1 gratis'], ['Iglo Chicken Shop chickenburger Diepvries', 1.99, 3.98, '50% korting'], ['AH Excellent mix voor oliebollen', 1.12, 1.49, '25% korting'],
+      ['AH Excellent Oliebollen Gevuld en Natuur en de Bakkerij', 2.99, 5.50, ''], ['Diane de Frion Champagne Brut', 10.99, 13.99, ''], ['Alle AH Borrelhapjes t/m 210 gram van de versafdeling*', 5.99, 11.97, '']] },
   jumbo:   { name: 'Jumbo', short: 'JU', color: '#E8B500', re: /jumbo/i, end: '2027-01-03', start: null,
-    deals: [['Alle A-merk koffiecapsules voor Nespresso apparaat', 6.19, 12.38, '1+1 GRATIS'], ["Ben & Jerry's", 7.89, 15.78, '1+1 GRATIS'], ['Alle Melitta Cafébar filterkoffie of bonen', 2.50, 4.99, '50% KORTING'],
-      ['Spareribs', 11.13, 22.26, '1+1 GRATIS'], ['Alle Nivea', 7.99, 15.98, '1+1 GRATIS'], ['Taksi', 0.99, 2.49, '']] },
+    deals: [['Alle A-merk koffiecapsules voor Nespresso apparaat', 6.19, 12.38, '1+1 GRATIS'], ["Ben & Jerry's", 7.89, 15.78, '1+1 GRATIS'], ['Alle Finish M.u.v. Protector', 21.99, 43.98, '1+1 GRATIS'],
+      ['Alle Melitta Cafébar filterkoffie of bonen', 2.50, 4.99, '50% KORTING'], ['Heinz basis tomatenproducten', 0.99, 2.29, ''], ['Koopmans zoete bakmixen', 2.93, 3.90, '2e halve prijs']] },
   lidl:    { name: 'Lidl', short: 'LI', color: '#0050AA', re: /lidl/i, end: '2027-01-03', start: '2026-12-28',
-    deals: [['Mora Oven & Airfryer snacks', 1.99, 4.69, ''], ['Wagner Piccolinis', 1.69, 3.39, '-50%'], ['Avocado', 0.69, 1.29, '-47%'],
-      ['Livarno Chenille badmat', 2.99, 4.99, '-40%'], ['Snoep-tomaten rood of mix', 1.89, 2.99, '-37%'], ['Douwe Egberts Koffiecups', 3.99, 5.99, '-33%']] },
+    deals: [['Mora Oven & Airfryer snacks', 1.99, 4.69, ''], ['Livarno Chenille badmat', 2.99, 4.99, '-40%'], ['Douwe Egberts Koffiecups', 3.99, 5.99, '-33%'],
+      ['Coca-Cola of Fanta regular en zero', 6.49, 9.45, ''], ['Pitloze witte druiven', 1.79, 2.39, '-25%'], ['Bio citroen', 0.49, 0.65, '-25%']] },
   dirk:    { name: 'Dirk', short: 'DI', color: '#D7182A', re: /dirk/i, end: '2027-01-01', start: null,
-    deals: [['Scotch & Soda witte T-shirts', 12.99, 39.99, ''], ['Robijn wasverzachter', 2.99, 9.75, ''], ['Reus wasmiddel', 2.99, 9.99, ''],
-      ['Nexxt koekeksklok', 9.99, 29.99, ''], ['Wagner Piccolinis', 1.69, 3.52, '52% KORTING'], ['Knorr Cup a Soup', 0.79, 2.05, '']] },
+    deals: [['Scotch & Soda witte T-shirts', 12.99, 39.99, ''], ["Mora oven & airfryer mini's", 1.99, 4.75, ''], ['Wagner Piccolinis', 1.69, 3.52, '52% KORTING'],
+      ['Pantoffels', 4.99, 9.99, ''], ['Warmwaterkruik met teddy hoes', 2.99, 5.99, ''], ['Koopmans Mix voor oliebollen', 0.89, 1.49, '']] },
   action:  { name: 'Action', short: 'AC', color: '#1D4F9C', re: /^action\b/i, end: '2026-12-22', start: '2026-12-16',
     deals: [['Speelgoed gereedschapsset', 5.95, 8.95, ''], ['Geborduurde tafelloper', 1.99, 2.95, ''], ['Maak je eigen koekhuisje', 5.99, 7.49, ''],
       ['Vloerkleed van imitatiebont', 6.95, 7.95, ''], ['Capace dames parfum', 2.69, 2.99, ''], ['MAOAM Kracher Rainbow Edition', 1.49, 1.69, '']] },
   kruidvat:{ name: 'Kruidvat', short: 'KV', color: '#E2001A', re: /kruidvat/i, end: '2027-01-10', start: null,
     deals: [["L'Oréal Paris gezichtsverzorging en -reiniging", 24.99, 62.48, '60% KORTING'], ['Witte Reus wasmiddel gel, poeder en Power Caps', 11.99, 42.99, ''], ['Gillette scheermesjes voordelverpakking', 40.00, 97.95, ''],
-      ['Oral-B elektrische tandenborstel iO3 Matt Black', 54.99, 109.99, ''], ['Pampers babydoekjes', 37.49, 74.98, ''], ['Dreft afwasmiddel', 2.00, 4.99, '']] },
+      ['Always en Always Dailies Gigapack', 19.99, 39.75, '5 VOOR 19.99'], ['Oral-B tandpasta', 6.98, 17.45, ''], ['NIVEA Q10 3X Collageen Boost', 4.99, 9.98, '']] },
   hema:    { name: 'HEMA', short: 'HE', color: '#E30613', re: /^hema/i, end: '2027-01-03', start: null,
     deals: [['SnowWorld', 27.95, 49.95, '40% korting'], ['12-pak lange huishoudkaarsen', 9.99, 14.98, '']] }
 };
